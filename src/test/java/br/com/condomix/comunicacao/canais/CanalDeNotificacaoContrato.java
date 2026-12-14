@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 abstract class CanalDeNotificacaoContrato {
 
-	protected static final Destinatario ANA = new Destinatario(UUID.randomUUID(), "ana@teste.com", "Ana");
+	protected static final Destinatario ANA = new Destinatario(UUID.randomUUID(), "ana@teste.com", "Ana", "5591999998888");
 
 	protected static final ConteudoDaNotificacao CONTEUDO = new ConteudoDaNotificacao(UUID.randomUUID(), GrupoDeNotificacao.RESERVAS,
 			"Reserva confirmada", "Salão de festas, sábado, 20/12/2026, Noite (18h às 23h).", "/reservas");

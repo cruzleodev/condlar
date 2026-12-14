@@ -9,6 +9,8 @@ condomix:
     simulado: true
     processador:
       ativo: false   # nos testes, o processamento dos boletos é chamado direto, sem esperar o agendamento
+  whatsapp:
+    provedor: simulado
   faturamento:
     automatico: false   # idem: a rotina e a emissão das faturas são chamadas direto
   notificacoes:

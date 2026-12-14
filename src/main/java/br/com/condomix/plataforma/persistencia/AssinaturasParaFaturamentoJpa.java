@@ -12,6 +12,7 @@ import br.com.condomix.plataforma.historico.EventoDeAssinatura;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -73,10 +74,15 @@ class AssinaturasParaFaturamentoJpa implements AssinaturasParaFaturamento {
 		return TenantAtual.comoSistema(() -> transacao.execute(s -> {
 			Map<UUID, Condominio> ativos = condominios.findAll().stream().filter(Condominio::isAtivo)
 					.collect(Collectors.toMap(Condominio::getId, Function.identity()));
+			Map<UUID, List<Assinatura>> adicionais = assinaturas.vigentesDeAdicionais().stream()
+					.collect(Collectors.groupingBy(Assinatura::getTenantId));
 			return assinaturas.vigentesDePlanoBase().stream()
 					.filter(a -> a.getStatus() == StatusAssinatura.ATIVA && ativos.containsKey(a.getTenantId()))
-					.map(a -> new AssinaturaCobravel(a.getTenantId(), a.getPlano().getId(), a.getPlano().getNome(),
-							a.getPeriodicidade(), a.getPeriodicidade().precoDe(a.getPlano())))
+					.map(a -> {
+						List<Assinatura> extras = adicionais.getOrDefault(a.getTenantId(), List.of());
+						return new AssinaturaCobravel(a.getTenantId(), a.getPlano().getId(), nomeComAdicionais(a, extras),
+								a.getPeriodicidade(), precoComAdicionais(a, extras));
+					})
 					.toList();
 		}));
 	}
@@ -84,11 +90,13 @@ class AssinaturasParaFaturamentoJpa implements AssinaturasParaFaturamento {
 	@Override
 	public Optional<AssinaturaDoCliente> doCondominio(UUID condominioId) {
 		Condominio condominio = buscar(condominioId);
-		return TenantAtual.executarComo(condominioId, () -> transacao.execute(s -> assinaturas.vigentesDePlanoBase()
-				.stream().findFirst()
-				.map(a -> new AssinaturaDoCliente(a.getPlano().getNome(), a.getPeriodicidade(), a.getStatus(),
-						a.getFimDoTeste(), a.getPeriodicidade().precoDe(a.getPlano()), condominio.isAtivo(),
-						condominio.getMotivoSuspensao()))));
+		return TenantAtual.executarComo(condominioId, () -> transacao.execute(s -> {
+			List<Assinatura> extras = assinaturas.vigentesDeAdicionais();
+			return assinaturas.vigentesDePlanoBase().stream().findFirst()
+					.map(a -> new AssinaturaDoCliente(nomeComAdicionais(a, extras), a.getPeriodicidade(), a.getStatus(),
+							a.getFimDoTeste(), precoComAdicionais(a, extras), condominio.isAtivo(),
+							condominio.getMotivoSuspensao()));
+		}));
 	}
 
 	@Override
@@ -136,6 +144,31 @@ class AssinaturasParaFaturamentoJpa implements AssinaturasParaFaturamento {
 
 	private Condominio buscar(UUID condominioId) {
 		return condominios.findById(condominioId).orElseThrow(() -> new NaoEncontradoException("Condomínio não encontrado"));
+	}
+
+	/** "Completo + WhatsApp": o plano base e os adicionais contratados, como aparecem na fatura. */
+	private static String nomeComAdicionais(Assinatura base, List<Assinatura> adicionais) {
+		StringBuilder nome = new StringBuilder(base.getPlano().getNome());
+		adicionais.forEach(a -> nome.append(" + ").append(a.getPlano().getNome()));
+		return nome.toString();
+	}
+
+	/**
+	 * O preço do plano base mais o dos adicionais, na periodicidade do plano base. Vazio se o plano base não tem preço;
+	 * adicional sem preço definido não soma nada.
+	 */
+	private static BigDecimal precoComAdicionais(Assinatura base, List<Assinatura> adicionais) {
+		BigDecimal preco = base.getPeriodicidade().precoDe(base.getPlano());
+		if (preco == null) {
+			return null;
+		}
+		for (Assinatura adicional : adicionais) {
+			BigDecimal extra = base.getPeriodicidade().precoDe(adicional.getPlano());
+			if (extra != null) {
+				preco = preco.add(extra);
+			}
+		}
+		return preco;
 	}
 
 }

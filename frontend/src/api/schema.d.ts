@@ -162,6 +162,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/plataforma/condominios/{id}/adicionais/{codigo}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Contratar ou cancelar um adicional
+         * @description Fica no histórico da assinatura.
+         */
+        put: operations["definir"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/pessoas/{id}": {
         parameters: {
             query?: never;
@@ -192,7 +212,7 @@ export interface paths {
          * @description Vale em todos os meus condomínios.
          */
         get: operations["preferencias"];
-        /** Mudar o que eu recebo por e-mail e push */
+        /** Mudar o que eu recebo por e-mail, push e WhatsApp */
         put: operations["alterarPreferencias"];
         post?: never;
         delete?: never;
@@ -430,6 +450,27 @@ export interface paths {
          * @description Até o dia da reserva. No prazo do espaço, o aluguel é cancelado; depois dele, continua devido.
          */
         post: operations["cancelar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plataforma/whatsapp/simulador/{telefone}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A conversa com um celular (avisos e atendimento) */
+        get: operations["conversa"];
+        put?: never;
+        /**
+         * Escrever para o Condomix como se fosse esse celular
+         * @description Devolve a conversa com a resposta.
+         */
+        post: operations["escrever"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1546,6 +1587,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/plataforma/whatsapp/simulador": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Os celulares com mensagens no WhatsApp simulado, do mais recente para o mais antigo */
+        get: operations["conversas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/plataforma/planos": {
         parameters: {
             query?: never;
@@ -1643,6 +1701,26 @@ export interface paths {
         };
         /** Histórico da assinatura: cada mudança de plano, de situação e de acesso, com quem fez */
         get: operations["historico_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/plataforma/condominios/{id}/adicionais": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Os adicionais à venda e se o cliente tem cada um
+         * @description preco: na periodicidade do plano base.
+         */
+        get: operations["listar_9"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2139,6 +2217,16 @@ export interface components {
             /** @enum {string} */
             status: "TESTE" | "ATIVA" | "SUSPENSA" | "CANCELADA";
         };
+        PedidoAdicional: {
+            contratado: boolean;
+        };
+        AdicionalDoCondominio: {
+            codigo?: string;
+            nome?: string;
+            descricao?: string;
+            contratado?: boolean;
+            preco?: number;
+        };
         PedidoPessoa: {
             nome: string;
             documento?: string;
@@ -2174,6 +2262,7 @@ export interface components {
             grupo: "COBRANCAS" | "RESERVAS" | "ASSINATURA" | "DOCUMENTOS";
             email?: boolean;
             push?: boolean;
+            whatsapp?: boolean;
         };
         PreferenciaDoGrupo: {
             /** @enum {string} */
@@ -2182,11 +2271,14 @@ export interface components {
             exemplos?: string;
             email?: boolean;
             push?: boolean;
+            whatsapp?: boolean;
         };
         PreferenciasDeNotificacao: {
             grupos?: components["schemas"]["PreferenciaDoGrupo"][];
             emailLigado?: boolean;
             aparelhoComPush?: boolean;
+            whatsappLigado?: boolean;
+            celularCadastrado?: boolean;
         };
         PedidoGrupo: {
             nome: string;
@@ -2386,6 +2478,17 @@ export interface components {
             reservaId?: string;
             /** @enum {string} */
             aluguel?: "SEM_ALUGUEL" | "CANCELADO" | "MANTIDO" | "JA_PAGO";
+        };
+        PedidoMensagemSimulada: {
+            texto: string;
+        };
+        MensagemSimulada: {
+            telefone?: string;
+            doCondomix?: boolean;
+            tipo?: string;
+            texto?: string;
+            /** Format: date-time */
+            momento?: string;
         };
         PedidoSuporte: {
             /** Format: uuid */
@@ -2833,6 +2936,9 @@ export interface components {
             id?: string;
             descricao?: string;
         };
+        ConversasSimuladas: {
+            telefones?: string[];
+        };
         RegistroDeSuporte: {
             /** Format: uuid */
             id?: string;
@@ -2909,7 +3015,7 @@ export interface components {
             /** Format: date-time */
             momento?: string;
             /** @enum {string} */
-            tipo?: "CLIENTE_NOVO" | "TROCA_DE_PLANO" | "MUDANCA_DE_SITUACAO" | "SUSPENSAO" | "REATIVACAO" | "PRAZO_DO_TESTE" | "FIM_DO_TESTE" | "SUSPENSAO_POR_FALTA_DE_PAGAMENTO" | "REATIVACAO_APOS_PAGAMENTO";
+            tipo?: "CLIENTE_NOVO" | "TROCA_DE_PLANO" | "MUDANCA_DE_SITUACAO" | "SUSPENSAO" | "REATIVACAO" | "PRAZO_DO_TESTE" | "FIM_DO_TESTE" | "SUSPENSAO_POR_FALTA_DE_PAGAMENTO" | "REATIVACAO_APOS_PAGAMENTO" | "ADICIONAL_CONTRATADO" | "ADICIONAL_CANCELADO";
             plano?: string;
             nomeDoPlano?: string;
             /** @enum {string} */
@@ -3411,6 +3517,33 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CondominioNaPlataforma"];
+                };
+            };
+        };
+    };
+    definir: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PedidoAdicional"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdicionalDoCondominio"][];
                 };
             };
         };
@@ -3945,6 +4078,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CancelamentoDaReserva"];
+                };
+            };
+        };
+    };
+    conversa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                telefone: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MensagemSimulada"][];
+                };
+            };
+        };
+    };
+    escrever: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                telefone: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PedidoMensagemSimulada"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MensagemSimulada"][];
                 };
             };
         };
@@ -5559,6 +5740,26 @@ export interface operations {
             };
         };
     };
+    conversas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConversasSimuladas"];
+                };
+            };
+        };
+    };
     listar_7: {
         parameters: {
             query?: never;
@@ -5685,6 +5886,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["AlteracaoDaAssinatura"][];
+                };
+            };
+        };
+    };
+    listar_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdicionalDoCondominio"][];
                 };
             };
         };

@@ -118,6 +118,7 @@ export const ROTULOS = {
     SUSPENSAO: 'Acesso suspenso', REATIVACAO: 'Acesso reativado', PRAZO_DO_TESTE: 'Mudou o prazo do teste',
     FIM_DO_TESTE: 'Fim do teste: passou a pagar', SUSPENSAO_POR_FALTA_DE_PAGAMENTO: 'Suspenso por falta de pagamento',
     REATIVACAO_APOS_PAGAMENTO: 'Reativado: fatura paga',
+    ADICIONAL_CONTRATADO: 'Contratou um adicional', ADICIONAL_CANCELADO: 'Cancelou um adicional',
   },
   situacaoDaFatura: { A_EMITIR: 'Gerando boleto', EMITIDA: 'Em aberto', FALHOU: 'Com problema', PAGA: 'Paga', A_CANCELAR: 'Cancelando', CANCELADA: 'Cancelada' },
   motivoDaSuspensao: { MANUAL: 'Suspenso pelo administrador', FALTA_DE_PAGAMENTO: 'Suspenso por falta de pagamento' },

@@ -70,8 +70,22 @@ describe('notificações', () => {
 
     await userEvent.click(emailDasCobrancas)
     const put = pedidos.find((p) => p.metodo === 'PUT')
+    // Sem o WhatsApp no condomínio, a escolha dele não vai (não desliga o WhatsApp nos outros condomínios da pessoa).
     expect(put?.corpo).toEqual(expect.arrayContaining([{ grupo: 'COBRANCAS', email: false, push: true }]))
+    expect(screen.queryByRole('columnheader', { name: 'WhatsApp' })).not.toBeInTheDocument()
     // Sem service worker (como nos testes e em desenvolvimento), o app explica por que o push não liga.
     expect(screen.getByText(/O push funciona com o app instalado|Este navegador não recebe/)).toBeInTheDocument()
+  })
+
+  it('com o WhatsApp no condomínio, a coluna aparece e a escolha é gravada; sem celular, avisa', async () => {
+    const comWhatsApp = { grupos: GRUPOS.map((g) => ({ ...g, whatsapp: true })), emailLigado: true, aparelhoComPush: false,
+      whatsappLigado: true, celularCadastrado: false }
+    const pedidos = api({ 'GET /api/notificacoes/preferencias': comWhatsApp, 'PUT /api/notificacoes/preferencias': comWhatsApp })
+    montar(<PreferenciasDeNotificacao />)
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Cobranças por WhatsApp' }))
+    expect(screen.getByRole('columnheader', { name: 'WhatsApp' })).toBeInTheDocument()
+    expect(screen.getByText('Para receber pelo WhatsApp, peça ao síndico para cadastrar o seu celular.')).toBeInTheDocument()
+    const put = pedidos.find((p) => p.metodo === 'PUT')
+    expect(put?.corpo).toEqual(expect.arrayContaining([{ grupo: 'COBRANCAS', email: true, push: true, whatsapp: false }]))
   })
 })

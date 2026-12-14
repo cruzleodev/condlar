@@ -26,6 +26,9 @@ public enum TipoDeEventoDaAssinatura {
 	SUSPENSAO_POR_FALTA_DE_PAGAMENTO,
 
 	/** A fatura atrasada foi paga: o acesso voltou sozinho. */
-	REATIVACAO_APOS_PAGAMENTO
+	REATIVACAO_APOS_PAGAMENTO,
+	/** Um adicional (ex.: WhatsApp) foi contratado: o preço dele passa a entrar na fatura. */
+	ADICIONAL_CONTRATADO,
+	ADICIONAL_CANCELADO
 
 }
