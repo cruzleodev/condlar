@@ -84,6 +84,14 @@ condomix:
       intervalo: 10s   # de quanto em quanto tempo os boletos pendentes são emitidos ou cancelados no gateway
   cors:
     origens: ${CONDOMIX_CORS_ORIGENS:capacitor://localhost,https://localhost}   # o app instalado (iPhone e Android)
+  whatsapp:
+    # desligado (padrão), simulado (testes, nada sai) ou meta (a API oficial, WhatsApp Cloud API)
+    provedor: ${CONDOMIX_WHATSAPP_PROVEDOR:desligado}
+    numero-id: ${CONDOMIX_WHATSAPP_NUMERO_ID:}                     # Phone number ID, na Meta
+    token: ${CONDOMIX_WHATSAPP_TOKEN:}                             # token de acesso permanente (segredo)
+    segredo-do-app: ${CONDOMIX_WHATSAPP_SEGREDO_DO_APP:}           # confere a assinatura do webhook (segredo)
+    token-de-verificacao: ${CONDOMIX_WHATSAPP_TOKEN_DE_VERIFICACAO:} # combinado com a Meta ao ligar o webhook
+    modelo-do-aviso: ${CONDOMIX_WHATSAPP_MODELO_DO_AVISO:aviso_condomix}
   notificacoes:
     endereco-do-app: ${CONDOMIX_ENDERECO_DO_APP:http://localhost:5173}   # links dos e-mails e do push
     remetente: ${CONDOMIX_EMAIL_REMETENTE:Condomix <avisos@condomix.com.br>}

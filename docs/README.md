@@ -31,7 +31,7 @@ Cada etapa é feita numa branch `feature/*` e documentada aqui ao terminar.
 | 19.1 | [Ajustes de telas: campos, calendários, tabelas, menus e celular](etapas/19.1-ajustes-de-telas.md) | `feature/ajustes-de-telas` | Concluída |
 | 19.2 | [Ações em ícones, tabelas centralizadas e assinatura em tabela](etapas/19.2-acoes-em-icones.md) | `feature/acoes-em-icones` | Concluída |
 | 19.3 | [O morador vê os débitos e é avisado deles](etapas/19.3-morador-ve-debitos.md) | `feature/morador-ve-debitos` | Concluída |
-| 20 | Bot de WhatsApp | — | Próxima |
+| 20 | [WhatsApp: avisos e atendimento](etapas/20-whatsapp.md) | `feature/whatsapp` | Concluída |
 
 A partir da etapa 14, cada etapa é uma **fatia vertical**: entrega o backend **e** as telas juntos.
 

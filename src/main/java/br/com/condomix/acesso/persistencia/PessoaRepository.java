@@ -36,4 +36,8 @@ public interface PessoaRepository extends JpaRepository<Pessoa, UUID> {
 
 	List<Pessoa> findByUsuarioId(UUID usuarioId);
 
+	List<Pessoa> findByUsuarioIdIn(java.util.Collection<UUID> usuarioIds);
+
+	List<Pessoa> findByTelefoneIn(java.util.Collection<String> telefones);
+
 }

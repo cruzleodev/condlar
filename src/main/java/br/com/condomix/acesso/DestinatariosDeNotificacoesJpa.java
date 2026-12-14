@@ -112,12 +112,17 @@ class DestinatariosDeNotificacoesJpa implements DestinatariosDeNotificacoes {
 		Map<UUID, Usuario> porId = usuarios.findAllById((Collection<UUID>) nomes.keySet()).stream()
 				.filter(u -> u.isAtivo() && !u.isBloqueado())
 				.collect(Collectors.toMap(Usuario::getId, Function.identity()));
+		// O celular vem do cadastro da pessoa neste condomínio (para o WhatsApp).
+		Map<UUID, String> telefones = new java.util.HashMap<>();
+		pessoas.findByUsuarioIdIn(porId.keySet()).stream()
+				.filter(p -> p.getTelefone() != null)
+				.forEach(p -> telefones.putIfAbsent(p.getUsuarioId(), p.getTelefone()));
 		return nomes.entrySet().stream()
 				.filter(e -> porId.containsKey(e.getKey()))
 				.map(e -> {
 					Usuario u = porId.get(e.getKey());
 					String nome = e.getValue() == null || e.getValue().isBlank() ? u.getEmail() : e.getValue();
-					return new Destinatario(u.getId(), u.getEmail(), nome);
+					return new Destinatario(u.getId(), u.getEmail(), nome, telefones.get(u.getId()));
 				})
 				.toList();
 	}

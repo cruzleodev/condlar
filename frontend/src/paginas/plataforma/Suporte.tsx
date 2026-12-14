@@ -1,3 +1,4 @@
+import { WhatsAppSimulado } from './WhatsAppSimulado'
 import { BotaoDeIcone } from '../../componentes/BotaoDeIcone'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
@@ -75,6 +76,7 @@ export function Suporte() {
           />
         )}
       </section>
+      <WhatsAppSimulado />
     </div>
   )
 }

@@ -1,9 +1,9 @@
 package br.com.condomix.comunicacao.web;
 
-import br.com.condomix.compartilhado.EnvioDeEmail;
 import br.com.condomix.comunicacao.aplicacao.ConsultaDeNotificacoes;
 import br.com.condomix.comunicacao.aplicacao.InscricoesPush;
 import br.com.condomix.comunicacao.aplicacao.PreferenciasDeNotificacoes;
+import br.com.condomix.comunicacao.aplicacao.RecursosDasNotificacoes;
 import br.com.condomix.comunicacao.aplicacao.PreferenciasDeNotificacoes.Escolha;
 import br.com.condomix.comunicacao.dominio.Canal;
 import br.com.condomix.comunicacao.dominio.GrupoDeNotificacao;
@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-/** O sino do app, as preferências de e-mail e push e a inscrição do aparelho no push. Sempre de quem está logado. */
+/** O sino do app, as preferências de e-mail, push e WhatsApp e a inscrição do aparelho no push. Sempre de quem está logado. */
 @Tag(name = "Notificações")
 @RestController
 @RequestMapping("/api/notificacoes")
@@ -43,14 +43,14 @@ class NotificacaoController {
 
 	private final InscricoesPush push;
 
-	private final EnvioDeEmail email;
+	private final RecursosDasNotificacoes recursos;
 
 	NotificacaoController(ConsultaDeNotificacoes consulta, PreferenciasDeNotificacoes preferencias, InscricoesPush push,
-			EnvioDeEmail email) {
+			RecursosDasNotificacoes recursos) {
 		this.consulta = consulta;
 		this.preferencias = preferencias;
 		this.push = push;
-		this.email = email;
+		this.recursos = recursos;
 	}
 
 	record NotificacaoResposta(UUID id, GrupoDeNotificacao grupo, String titulo, String texto, String link, Instant criadoEm,
@@ -60,17 +60,22 @@ class NotificacaoController {
 	record NotificacoesNaoLidas(long quantidade) {
 	}
 
-	record PreferenciaDoGrupo(GrupoDeNotificacao grupo, String rotulo, String exemplos, boolean email, boolean push) {
+	record PreferenciaDoGrupo(GrupoDeNotificacao grupo, String rotulo, String exemplos, boolean email, boolean push,
+			boolean whatsapp) {
 	}
 
 	/**
-	 * @param emailLigado    se o envio de e-mail está configurado nesta instalação
-	 * @param aparelhoComPush se a pessoa já ligou o push em algum aparelho
+	 * @param emailLigado       se o envio de e-mail está configurado nesta instalação
+	 * @param aparelhoComPush   se a pessoa já ligou o push em algum aparelho
+	 * @param whatsappLigado    se o condomínio usa o WhatsApp (adicional contratado)
+	 * @param celularCadastrado se a pessoa tem celular no cadastro (é para ele que o WhatsApp vai)
 	 */
-	record PreferenciasDeNotificacao(List<PreferenciaDoGrupo> grupos, boolean emailLigado, boolean aparelhoComPush) {
+	record PreferenciasDeNotificacao(List<PreferenciaDoGrupo> grupos, boolean emailLigado, boolean aparelhoComPush,
+			boolean whatsappLigado, boolean celularCadastrado) {
 	}
 
-	record PedidoPreferencia(@NotNull GrupoDeNotificacao grupo, boolean email, boolean push) {
+	/** @param whatsapp vazio: não muda */
+	record PedidoPreferencia(@NotNull GrupoDeNotificacao grupo, boolean email, boolean push, Boolean whatsapp) {
 	}
 
 	record ChaveDoPush(String chavePublica) {
@@ -118,12 +123,14 @@ class NotificacaoController {
 		return montar(usuario(jwt), preferencias.doUsuario(usuario(jwt)));
 	}
 
-	@Operation(summary = "Mudar o que eu recebo por e-mail e push")
+	@Operation(summary = "Mudar o que eu recebo por e-mail, push e WhatsApp")
 	@PutMapping("/preferencias")
 	PreferenciasDeNotificacao alterarPreferencias(@Valid @RequestBody List<@Valid PedidoPreferencia> pedido,
 			@AuthenticationPrincipal Jwt jwt) {
 		List<Escolha> escolhas = pedido.stream()
-				.flatMap(p -> Stream.of(new Escolha(p.grupo(), Canal.EMAIL, p.email()), new Escolha(p.grupo(), Canal.PUSH, p.push())))
+				.flatMap(p -> Stream.of(new Escolha(p.grupo(), Canal.EMAIL, p.email()), new Escolha(p.grupo(), Canal.PUSH, p.push()),
+						p.whatsapp() == null ? null : new Escolha(p.grupo(), Canal.WHATSAPP, p.whatsapp())))
+				.filter(java.util.Objects::nonNull)
 				.toList();
 		return montar(usuario(jwt), preferencias.alterar(usuario(jwt), escolhas));
 	}
@@ -150,9 +157,11 @@ class NotificacaoController {
 
 	private PreferenciasDeNotificacao montar(UUID usuarioId, List<Escolha> escolhas) {
 		List<PreferenciaDoGrupo> grupos = Arrays.stream(GrupoDeNotificacao.values())
-				.map(g -> new PreferenciaDoGrupo(g, g.rotulo(), g.exemplos(), ativo(escolhas, g, Canal.EMAIL), ativo(escolhas, g, Canal.PUSH)))
+				.map(g -> new PreferenciaDoGrupo(g, g.rotulo(), g.exemplos(), ativo(escolhas, g, Canal.EMAIL), ativo(escolhas, g, Canal.PUSH),
+						ativo(escolhas, g, Canal.WHATSAPP)))
 				.toList();
-		return new PreferenciasDeNotificacao(grupos, email.disponivel(), push.temAparelho(usuarioId));
+		var r = recursos.de(usuarioId);
+		return new PreferenciasDeNotificacao(grupos, r.emailLigado(), r.aparelhoComPush(), r.whatsappLigado(), r.celularCadastrado());
 	}
 
 	private static boolean ativo(List<Escolha> escolhas, GrupoDeNotificacao grupo, Canal canal) {

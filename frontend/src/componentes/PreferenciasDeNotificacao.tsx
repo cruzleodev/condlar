@@ -15,7 +15,7 @@ const TEXTO_DO_PUSH: Record<SituacaoDoPush, string> = {
   ligado: 'Este aparelho recebe as notificações push.',
 }
 
-/** Na Conta: o que chega por e-mail e push, e o botão para ligar o push neste aparelho. No app (o sino), sempre. */
+/** Na Conta: o que chega por e-mail, push e WhatsApp, e o botão para ligar o push neste aparelho. No app (o sino), sempre. */
 export function PreferenciasDeNotificacao() {
   const cache = useQueryClient()
   const { tem } = useSessao()
@@ -24,9 +24,14 @@ export function PreferenciasDeNotificacao() {
     queryFn: async () => dados(await api.GET('/api/notificacoes/preferencias')),
   })
   const salvar = useMutation({
-    mutationFn: async (grupos: PreferenciaDoGrupo[]) => dados(await api.PUT('/api/notificacoes/preferencias', {
-      body: grupos.map((g) => ({ grupo: g.grupo ?? 'COBRANCAS', email: !!g.email, push: !!g.push })),
-    })),
+    // O WhatsApp só vai quando a coluna aparece: a escolha vale para o login em todos os condomínios, e um condomínio
+    // sem o adicional não pode desligá-lo nos outros.
+    mutationFn: async ({ grupos, comWhatsApp }: { grupos: PreferenciaDoGrupo[]; comWhatsApp: boolean }) =>
+      dados(await api.PUT('/api/notificacoes/preferencias', {
+        body: grupos.map((g) => ({
+          grupo: g.grupo ?? 'COBRANCAS', email: !!g.email, push: !!g.push, whatsapp: comWhatsApp ? !!g.whatsapp : undefined,
+        })),
+      })),
     onSuccess: (resposta) => cache.setQueryData(['notificacoes', 'preferencias'], resposta),
   })
   if (preferencias.isPending) return <Cartao titulo="Notificações"><Carregando /></Cartao>
@@ -34,19 +39,27 @@ export function PreferenciasDeNotificacao() {
   const p = preferencias.data
   // A assinatura do Condomix só interessa à gestão.
   const grupos = (p.grupos ?? []).filter((g) => g.grupo !== 'ASSINATURA' || tem(...GESTAO))
-  function mudar(grupo: PreferenciaDoGrupo, canal: 'email' | 'push', valor: boolean) {
-    salvar.mutate((p.grupos ?? []).map((g) => (g.grupo === grupo.grupo ? { ...g, [canal]: valor } : g)))
+  // A coluna do WhatsApp só aparece no condomínio que contratou o adicional.
+  const comWhatsApp = !!p.whatsappLigado
+  function mudar(grupo: PreferenciaDoGrupo, canal: 'email' | 'push' | 'whatsapp', valor: boolean) {
+    salvar.mutate({ grupos: (p.grupos ?? []).map((g) => (g.grupo === grupo.grupo ? { ...g, [canal]: valor } : g)), comWhatsApp })
   }
   return (
     <Cartao titulo="Notificações">
-      <p className="mb-3 text-sm text-slate-600">No app (o sino) você sempre recebe. Escolha o que também chega por e-mail e por push.</p>
+      <p className="mb-3 text-sm text-slate-600">
+        No app (o sino) você sempre recebe. Escolha o que também chega por e-mail{comWhatsApp ? ', push e WhatsApp' : ' e por push'}.
+      </p>
       {!p.emailLigado && <div className="mb-3"><Aviso>O envio de e-mail ainda não está ligado no Condomix.</Aviso></div>}
+      {comWhatsApp && !p.celularCadastrado && (
+        <div className="mb-3"><Aviso>Para receber pelo WhatsApp, peça ao síndico para cadastrar o seu celular.</Aviso></div>
+      )}
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-xs uppercase text-slate-500">
             <th className="pb-2 font-semibold">Assunto</th>
             <th className="w-16 pb-2 text-center font-semibold">E-mail</th>
             <th className="w-16 pb-2 text-center font-semibold">Push</th>
+            {comWhatsApp && <th className="w-20 pb-2 text-center font-semibold">WhatsApp</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
@@ -64,6 +77,12 @@ export function PreferenciasDeNotificacao() {
                 <input type="checkbox" aria-label={`${g.rotulo} por push`} className="h-5 w-5 accent-marca-700"
                   checked={!!g.push} disabled={salvar.isPending} onChange={(e) => mudar(g, 'push', e.target.checked)} />
               </td>
+              {comWhatsApp && (
+                <td className="text-center">
+                  <input type="checkbox" aria-label={`${g.rotulo} por WhatsApp`} className="h-5 w-5 accent-marca-700"
+                    checked={!!g.whatsapp} disabled={salvar.isPending} onChange={(e) => mudar(g, 'whatsapp', e.target.checked)} />
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

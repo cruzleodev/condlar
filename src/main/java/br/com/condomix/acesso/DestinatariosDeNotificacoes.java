@@ -24,7 +24,9 @@ public interface DestinatariosDeNotificacoes {
 
 	Optional<Destinatario> usuario(UUID usuarioId);
 
-	record Destinatario(UUID usuarioId, String email, String nome) {
+	/** @param telefone o celular do cadastro da pessoa (formato do WhatsApp, ex.: 5591999998888); vazio se não tiver */
+
+	record Destinatario(UUID usuarioId, String email, String nome, String telefone) {
 	}
 
 }

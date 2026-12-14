@@ -1,3 +1,4 @@
+import { AdicionaisDoCliente } from './AdicionaisDoCliente'
 import { BotaoDeIcone } from '../../componentes/BotaoDeIcone'
 import { CampoData } from '../../componentes/CampoData'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -47,6 +48,7 @@ export function Cliente() {
         <SecaoDoSindico condominioId={id} />
         <SecaoDosDados cliente={c} />
       </div>
+      <AdicionaisDoCliente condominioId={id} />
       <FaturasDoCliente condominioId={id} />
       <GatewayDoCliente condominioId={id} />
       <Historico condominioId={id} />

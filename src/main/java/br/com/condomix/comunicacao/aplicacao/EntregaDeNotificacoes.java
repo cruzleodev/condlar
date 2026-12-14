@@ -112,7 +112,7 @@ public class EntregaDeNotificacoes {
 					e.enviada(Instant.now(relogio));
 				}
 				else {
-					e.descartada("Nenhum aparelho com o push ligado");
+					e.descartada(preparo.canal() == Canal.WHATSAPP ? "Sem celular no cadastro" : "Nenhum aparelho com o push ligado");
 				}
 			});
 		}
