@@ -1,11 +1,23 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite'
+import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // Em desenvolvimento, /api vai para o backend (Spring Boot na porta 8080): o navegador vê tudo
 // na mesma origem e não é preciso liberar CORS.
+// Endereços do túnel para o teste completo pelo celular (Tailscale Funnel ou Cloudflare; ver docs/teste-completo-local.md).
+const enderecosDoTunel = ['.ts.net', '.trycloudflare.com']
+
+const repasseParaApi: Record<string, ProxyOptions> = {
+  '/api': {
+    target: process.env.API_URL ?? 'http://localhost:8080',
+    changeOrigin: true,
+    // Para a API, a chamada vem do próprio site: sem o Origin, ela não confunde com o app instalado (CORS).
+    configure: (proxy) => proxy.on('proxyReq', (pedido) => pedido.removeHeader('origin')),
+  },
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
@@ -40,14 +52,15 @@ export default defineConfig(({ mode }) => ({
   ],
   server: {
     port: 5173,
-    proxy: {
-      '/api': {
-        target: process.env.API_URL ?? 'http://localhost:8080',
-        changeOrigin: true,
-        // Para a API, a chamada vem do próprio site: sem o Origin, ela não confunde com o app instalado (CORS).
-        configure: (proxy) => proxy.on('proxyReq', (pedido) => pedido.removeHeader('origin')),
-      },
-    },
+    allowedHosts: enderecosDoTunel,
+    proxy: repasseParaApi,
+  },
+  // "npm run teste:tunel": o site pronto (com o service worker do push), como fica no ar.
+  preview: {
+    port: 4173,
+    host: '127.0.0.1', // o Funnel do Tailscale repassa para 127.0.0.1 (o "localhost" do Node pode ser só o IPv6)
+    allowedHosts: enderecosDoTunel,
+    proxy: repasseParaApi,
   },
   test: {
     environment: 'jsdom',

@@ -37,6 +37,11 @@ A partir da etapa 14, cada etapa é uma **fatia vertical**: entrega o backend **
 
 Futuro, sem data: assembleias online (convocação, pauta, votação e ata).
 
+## Testar pelo celular
+
+[Teste completo local](teste-completo-local.md): o Condomix rodando no Mac com endereço https público, para testar no
+iPhone (com push), e-mails de verdade, boleto no sandbox do Asaas e WhatsApp, de qualquer rede.
+
 ## Decisões de negócio
 
 | Tema | Decisão |

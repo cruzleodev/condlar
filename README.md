@@ -23,6 +23,10 @@ Criados na primeira execução. Senha: `condomix123`.
 Com a API rodando: `cd frontend && npm install && npm run dev` → http://localhost:5173.
 Detalhes em [frontend/README.md](frontend/README.md).
 
+### Teste completo pelo celular (de qualquer rede)
+`./scripts/teste-local.sh` sobe tudo e publica num endereço https (Tailscale Funnel), com push no iPhone, e-mail,
+boleto no sandbox do Asaas e WhatsApp. Passo a passo em [docs/teste-completo-local.md](docs/teste-completo-local.md).
+
 ## Banco (DBeaver)
 | Campo | Valor |
 |---|---|
