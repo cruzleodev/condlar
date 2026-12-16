@@ -84,7 +84,13 @@ chegar também por lá, e um **atendimento automático** responde às perguntas 
 ### O que fazer na Meta antes de ligar
 1. Conta no **Meta Business** e um app com o produto **WhatsApp**; um **número de telefone exclusivo** para o Condomix.
 2. Criar o **modelo** `aviso_condomix`, categoria **Utilidade**, idioma **Português (BR)**:
-   - Corpo: `*{{1}}*` (quebra de linha) `{{2}}` (quebra de linha) `Abra no Condomix: {{3}}`
+   - Corpo (a Meta recusa modelo que **começa ou termina com variável**):
+     ```text
+     Aviso do Condomix: *{{1}}*
+     {{2}}
+     Veja os detalhes no app: {{3}}
+     Qualquer dúvida, responda esta mensagem.
+     ```
    - Rodapé: `Para não receber mais avisos por aqui, responda SAIR.`
 3. **Webhook**: endereço `https://<api>/api/avisos/whatsapp`, o token de verificação combinado e a assinatura do campo
    `messages`.

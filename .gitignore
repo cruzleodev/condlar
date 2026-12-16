@@ -37,3 +37,6 @@ build/
 
 ### Arquivos enviados em desenvolvimento ###
 dados/
+
+### Segredos do teste completo local (nunca vão para o git) ###
+teste-local.env

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "teste:tunel": "npm run build && vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "api:tipos": "openapi-typescript ${API_URL:-http://localhost:8080}/v3/api-docs -o src/api/schema.d.ts",
