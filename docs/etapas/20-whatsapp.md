@@ -5,7 +5,7 @@
 
 ## Objetivo
 
-Levar o Condomix para o WhatsApp: os **avisos** (cobrança nova, vencendo, paga, reserva, documento novo...) passam a
+Levar o Condlar para o WhatsApp: os **avisos** (cobrança nova, vencendo, paga, reserva, documento novo...) passam a
 chegar também por lá, e um **atendimento automático** responde às perguntas mais comuns dos moradores. É um
 **adicional pago**, contratado por condomínio.
 
@@ -33,7 +33,7 @@ chegar também por lá, e um **atendimento automático** responde às perguntas 
   falhar, e cada pessoa escolhe por assunto em **Conta → Notificações** (a coluna aparece só no condomínio com o adicional).
 - Vai para o **celular do cadastro da pessoa** (Moradores). Sem celular, a tela avisa: "peça ao síndico para
   cadastrar o seu celular".
-- A Meta exige um **modelo de mensagem aprovado** para o Condomix começar a conversa. Os avisos usam um modelo só,
+- A Meta exige um **modelo de mensagem aprovado** para o Condlar começar a conversa. Os avisos usam um modelo só,
   com três variáveis (título, texto e link), e o rodapé com a instrução para parar.
 
 ### Atendimento (bot)
@@ -62,7 +62,7 @@ chegar também por lá, e um **atendimento automático** responde às perguntas 
 
 ## Arquitetura (SOLID)
 - **`MensageiroWhatsApp`** (D, L): `MensageiroDaMeta` (API oficial) e `MensageiroSimulado` (testes). Só um existe,
-  conforme `condomix.whatsapp.provedor`. O **teste de contrato** `MensageiroWhatsAppContrato` roda contra os dois.
+  conforme `condlar.whatsapp.provedor`. O **teste de contrato** `MensageiroWhatsAppContrato` roda contra os dois.
 - **`CanalWhatsApp`** é mais uma implementação de `CanalDeNotificacao` (O) e passa no contrato dos canais.
 - **`AssuntoDoAtendimento`** (O): cada assunto (débitos, 2ª via, reservas, documentos, SAIR) é uma classe; um assunto
   novo é uma classe nova.
@@ -74,19 +74,19 @@ chegar também por lá, e um **atendimento automático** responde às perguntas 
 
 | Variável | Para quê |
 |---|---|
-| `CONDOMIX_WHATSAPP_PROVEDOR` | `meta` para ligar (padrão: `desligado`) |
-| `CONDOMIX_WHATSAPP_NUMERO_ID` | O id do número do Condomix na Meta (Phone number ID) |
-| `CONDOMIX_WHATSAPP_TOKEN` | O token de acesso permanente (**segredo**) |
-| `CONDOMIX_WHATSAPP_SEGREDO_DO_APP` | O segredo do app na Meta: confere a assinatura do webhook (**segredo**) |
-| `CONDOMIX_WHATSAPP_TOKEN_DE_VERIFICACAO` | O texto combinado ao ligar o webhook na Meta |
-| `CONDOMIX_WHATSAPP_MODELO_DO_AVISO` | O nome do modelo aprovado (padrão: `aviso_condomix`) |
+| `CONDLAR_WHATSAPP_PROVEDOR` | `meta` para ligar (padrão: `desligado`) |
+| `CONDLAR_WHATSAPP_NUMERO_ID` | O id do número do Condlar na Meta (Phone number ID) |
+| `CONDLAR_WHATSAPP_TOKEN` | O token de acesso permanente (**segredo**) |
+| `CONDLAR_WHATSAPP_SEGREDO_DO_APP` | O segredo do app na Meta: confere a assinatura do webhook (**segredo**) |
+| `CONDLAR_WHATSAPP_TOKEN_DE_VERIFICACAO` | O texto combinado ao ligar o webhook na Meta |
+| `CONDLAR_WHATSAPP_MODELO_DO_AVISO` | O nome do modelo aprovado (padrão: `aviso_condlar`) |
 
 ### O que fazer na Meta antes de ligar
-1. Conta no **Meta Business** e um app com o produto **WhatsApp**; um **número de telefone exclusivo** para o Condomix.
-2. Criar o **modelo** `aviso_condomix`, categoria **Utilidade**, idioma **Português (BR)**:
+1. Conta no **Meta Business** e um app com o produto **WhatsApp**; um **número de telefone exclusivo** para o Condlar.
+2. Criar o **modelo** `aviso_condlar`, categoria **Utilidade**, idioma **Português (BR)**:
    - Corpo (a Meta recusa modelo que **começa ou termina com variável**):
      ```text
-     Aviso do Condomix: *{{1}}*
+     Aviso do Condlar: *{{1}}*
      {{2}}
      Veja os detalhes no app: {{3}}
      Qualquer dúvida, responda esta mensagem.
@@ -108,7 +108,7 @@ cd frontend && npm test      # frontend: 53 testes (coluna do WhatsApp nas prefe
 ### Verificado no navegador (desenvolvimento, WhatsApp simulado)
 1. **Administrador:** contratou o WhatsApp no Residencial Exemplo (Plataforma → Clientes → Adicionais).
 2. **Plataforma → Suporte → WhatsApp simulado**, escrevendo como o celular da Ana Moradora (cadastrado no banco local):
-   "Oi" respondeu o menu ("Olá, Ana! Este é o atendimento do Condomix do Residencial Exemplo"); "1" listou a taxa
+   "Oi" respondeu o menu ("Olá, Ana! Este é o atendimento do Condlar do Residencial Exemplo"); "1" listou a taxa
    condominial de 12/2026 com o valor atualizado; "4" listou os documentos com D1 e D2.
 3. **Ana (celular):** Conta → Notificações mostrou a coluna WhatsApp.
 

@@ -20,7 +20,7 @@ São os lugares onde o dinheiro fica: conta corrente, poupança, aplicação (ex
 | POST | `/api/financeiro/contas/{id}/recebimento-padrao` | gestão² | Define onde caem os pagamentos das cobranças |
 | POST | `/api/financeiro/contas/{id}/desativacao` | gestão² | Desativa (o histórico continua) |
 
-- **Saldo inicial:** é o saldo na data em que o condomínio começa a usar o Condomix. Lançamentos só a partir dessa data.
+- **Saldo inicial:** é o saldo na data em que o condomínio começa a usar o Condlar. Lançamentos só a partir dessa data.
 - **Conta de recebimento:** a primeira conta cadastrada passa a receber os pagamentos. Se o síndico registrar um
   pagamento sem ter conta nenhuma, o sistema cria sozinho a **"Conta principal"**, com saldo zero.
 
@@ -109,7 +109,7 @@ Resultado esperado: 79 testes passando. Os 5 do `CaixaTests` cobrem:
 3. **`POST /api/financeiro/lancamentos`**:
    `{"tipo": "DESPESA", "contaId": "...", "categoriaId": "...", "valor": 850, "descricao": "Conta de luz", "favorecido": "Equatorial"}`
 4. Pague uma cobrança da etapa 8 (`POST /api/cobrancas/{id}/pagamento`) e veja o saldo em **`GET /api/financeiro/contas`**.
-5. **`GET /api/financeiro/balancete?competencia=2026-11`**. Funciona também como `morador@condomix.dev`.
+5. **`GET /api/financeiro/balancete?competencia=2026-11`**. Funciona também como `morador@condlar.dev`.
 
 ## Pendências para etapas futuras
 - **Comprovantes anexados** aos lançamentos (nota fiscal, recibo), num armazenamento próprio, separado dos documentos públicos.

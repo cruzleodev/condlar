@@ -33,7 +33,7 @@ const ROTULOS_DE_PERFIL: Record<string, string> = {
   ADMINISTRADORA: 'Administradora',
   MORADOR: 'Morador',
   PORTARIA: 'Portaria',
-  ADMIN_PLATAFORMA: 'Administrador do Condomix',
+  ADMIN_PLATAFORMA: 'Administrador do Condlar',
   SUPORTE: 'Suporte',
 }
 

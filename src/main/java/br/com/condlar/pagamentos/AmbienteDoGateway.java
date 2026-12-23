@@ -1,0 +1,6 @@
+package br.com.condlar.pagamentos;
+
+/** Sandbox (testes, dinheiro de mentira) ou produção. */
+public enum AmbienteDoGateway {
+	SANDBOX, PRODUCAO
+}

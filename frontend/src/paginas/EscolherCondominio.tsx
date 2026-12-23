@@ -44,7 +44,7 @@ export function EscolherCondominio() {
                 {escolhendo === c.id && ' · entrando…'}
               </span>
               {c.pagamentoPendente && (
-                <span className="mt-1 block text-sm font-medium text-red-700">Acesso suspenso: entre para pagar a fatura do Condomix</span>
+                <span className="mt-1 block text-sm font-medium text-red-700">Acesso suspenso: entre para pagar a fatura do Condlar</span>
               )}
             </button>
           </li>

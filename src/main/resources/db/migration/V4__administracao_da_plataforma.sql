@@ -2,7 +2,7 @@
 -- V4 - Administração da plataforma: administrador, preços dos planos, convites e suporte
 -- =====================================================================
 
--- Administrador da plataforma (o dono do Condomix e sua equipe). Não pertence a nenhum condomínio.
+-- Administrador da plataforma (o dono do Condlar e sua equipe). Não pertence a nenhum condomínio.
 ALTER TABLE usuario ADD COLUMN admin_plataforma boolean NOT NULL DEFAULT false;
 
 -- Preços dos planos, definidos pelo administrador. Vazios enquanto não forem definidos.

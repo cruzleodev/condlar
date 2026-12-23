@@ -64,7 +64,7 @@ Erros seguem o padrão RFC 9457 (`application/problem+json`), por exemplo:
 
 ### O token (JWT)
 
-Assinado com HS256 usando o segredo `condomix.seguranca.jwt.segredo`. Vale 12 horas (`validade`).
+Assinado com HS256 usando o segredo `condlar.seguranca.jwt.segredo`. Vale 12 horas (`validade`).
 
 | Campo | Conteúdo |
 |---|---|
@@ -117,8 +117,8 @@ Criados automaticamente na primeira execução (`DadosDeDesenvolvimento`):
 
 | Login | Senha | Situação |
 |---|---|---|
-| `sindico@condomix.dev` | `condomix123` | Síndico de 2 condomínios: precisa escolher um |
-| `morador@condomix.dev` | `condomix123` | Morador do apto A-101 do Residencial Exemplo: entra direto |
+| `sindico@condlar.dev` | `condlar123` | Síndico de 2 condomínios: precisa escolher um |
+| `morador@condlar.dev` | `condlar123` | Morador do apto A-101 do Residencial Exemplo: entra direto |
 
 ## Como verificar
 
@@ -142,7 +142,7 @@ O [CLAUDE.md](../../CLAUDE.md) passou a exigir SOLID. Três pontos do código fo
 |---|---|---|
 | I | O `acesso` usava o `CondominioRepository` da `plataforma` | A `plataforma` oferece `ConsultaDeCondominios` (só o necessário: id e nome dos ativos). Os repositórios dos dois módulos foram para o subpacote interno `persistencia`; o `ModularityTests` agora barra quem tentar usá-los de fora |
 | S | Os dados de exemplo do `acesso` criavam condomínios e assinaturas da `plataforma` | O `acesso` cria só os seus dados e pede os condomínios ao caso de uso `CadastroDeCondominios` (que cria o condomínio com a assinatura em teste) |
-| D | `EmissorDeToken` e o login usavam `Instant.now()` direto | Recebem um `Clock` (bean em `compartilhado`, fuso `condomix.fuso-horario`, padrão `America/Sao_Paulo`). O `EmissorDeTokenTests` usa um relógio fixo e confere a expiração exata |
+| D | `EmissorDeToken` e o login usavam `Instant.now()` direto | Recebem um `Clock` (bean em `compartilhado`, fuso `condlar.fuso-horario`, padrão `America/Sao_Paulo`). O `EmissorDeTokenTests` usa um relógio fixo e confere a expiração exata |
 
 Testes: 19 passando.
 

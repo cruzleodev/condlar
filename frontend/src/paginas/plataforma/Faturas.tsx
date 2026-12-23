@@ -14,7 +14,7 @@ const FILTROS: { id: string; rotulo: string; mostra: (f: FaturaDeCliente) => boo
   { id: 'todas', rotulo: 'Todas', mostra: () => true },
 ]
 
-/** As faturas da assinatura de todos os clientes e a conta do Condomix que as recebe. */
+/** As faturas da assinatura de todos os clientes e a conta do Condlar que as recebe. */
 export function Faturas() {
   const [filtro, setFiltro] = useState('atrasadas')
   const faturas = useQuery({
@@ -26,7 +26,7 @@ export function Faturas() {
   const escolhido = FILTROS.find((f) => f.id === filtro) ?? FILTROS[0]
   return (
     <div className="space-y-4">
-      <TituloDaPagina subtitulo="A assinatura dos clientes, cobrada por boleto e Pix na conta do Condomix.">Faturas</TituloDaPagina>
+      <TituloDaPagina subtitulo="A assinatura dos clientes, cobrada por boleto e Pix na conta do Condlar.">Faturas</TituloDaPagina>
       <div className="grid gap-4 md:grid-cols-2">
         <ContaDeRecebimento />
         <Cartao titulo="Como a cobrança funciona">

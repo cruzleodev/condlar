@@ -10,7 +10,7 @@ import { Aviso, Botao, Cartao, Carregando, MensagemDeErro } from './ui'
 const TEXTO_DO_PUSH: Record<SituacaoDoPush, string> = {
   'sem-suporte': 'Este navegador não recebe notificações push. No iPhone, instale o app na tela inicial (Compartilhar → Adicionar à Tela de Início).',
   'sem-app': 'O push funciona com o app instalado ou aberto no endereço publicado (não no ambiente de desenvolvimento).',
-  bloqueado: 'As notificações estão bloqueadas para o Condomix neste navegador. Libere nas configurações do site e volte aqui.',
+  bloqueado: 'As notificações estão bloqueadas para o Condlar neste navegador. Libere nas configurações do site e volte aqui.',
   desligado: 'O push ainda não está ligado neste aparelho.',
   ligado: 'Este aparelho recebe as notificações push.',
 }
@@ -37,7 +37,7 @@ export function PreferenciasDeNotificacao() {
   if (preferencias.isPending) return <Cartao titulo="Notificações"><Carregando /></Cartao>
   if (preferencias.isError) return <Cartao titulo="Notificações"><MensagemDeErro erro={preferencias.error} /></Cartao>
   const p = preferencias.data
-  // A assinatura do Condomix só interessa à gestão.
+  // A assinatura do Condlar só interessa à gestão.
   const grupos = (p.grupos ?? []).filter((g) => g.grupo !== 'ASSINATURA' || tem(...GESTAO))
   // A coluna do WhatsApp só aparece no condomínio que contratou o adicional.
   const comWhatsApp = !!p.whatsappLigado
@@ -49,7 +49,7 @@ export function PreferenciasDeNotificacao() {
       <p className="mb-3 text-sm text-slate-600">
         No app (o sino) você sempre recebe. Escolha o que também chega por e-mail{comWhatsApp ? ', push e WhatsApp' : ' e por push'}.
       </p>
-      {!p.emailLigado && <div className="mb-3"><Aviso>O envio de e-mail ainda não está ligado no Condomix.</Aviso></div>}
+      {!p.emailLigado && <div className="mb-3"><Aviso>O envio de e-mail ainda não está ligado no Condlar.</Aviso></div>}
       {comWhatsApp && !p.celularCadastrado && (
         <div className="mb-3"><Aviso>Para receber pelo WhatsApp, peça ao síndico para cadastrar o seu celular.</Aviso></div>
       )}

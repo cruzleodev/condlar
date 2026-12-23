@@ -125,7 +125,7 @@ function RegistroDeEleicao({ aoTerminar }: { aoTerminar: () => void }) {
           opcoes={(pessoas.data ?? []).map((p) => ({ valor: p.id ?? '', rotulo: p.nome ?? '' }))} />
         <Selecao rotulo="Cargo" value={cargo} onChange={(e) => setCargo(e.target.value)} opcoes={opcoes(ROTULOS.cargo)} />
         <CampoData rotulo="Posse" required valor={inicio} min={posseMinima}
-          ajuda={posseMinima ? `A partir de ${data(posseMinima)}, quando o condomínio foi cadastrado no Condomix.` : undefined}
+          ajuda={posseMinima ? `A partir de ${data(posseMinima)}, quando o condomínio foi cadastrado no Condlar.` : undefined}
           aoMudar={(v) => { setInicio(v); if (v) setFim(umAnoDepoisMenosUmDia(v)) }} />
         <CampoData rotulo="Fim do mandato" required valor={fim} min={inicio || undefined} aoMudar={(v) => setFim(v)} ajuda="No máximo 2 anos." />
         <CampoNumero rotulo="Desconto na taxa (%) — opcional" casas={2} max={100} valor={desconto} aoMudar={(v) => setDesconto(v)}

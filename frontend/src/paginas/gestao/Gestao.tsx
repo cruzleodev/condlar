@@ -16,7 +16,7 @@ const ATALHOS: { para: string; titulo: string; texto: string; icone: NomeDoIcone
   { para: '/gestao/caixa', titulo: 'Caixa', icone: 'caixa', texto: 'Contas, despesas, transferências e extrato.' },
   { para: '/gestao/espacos', titulo: 'Espaços e reservas', icone: 'espacos', texto: 'Salão, churrasqueira: horários, aluguel, regras e a agenda.' },
   { para: '/balancete', titulo: 'Balancete', icone: 'balancete', texto: 'Prestação de contas do mês.' },
-  { para: '/gestao/assinatura', titulo: 'Assinatura do Condomix', icone: 'assinatura', texto: 'O plano do condomínio e as faturas, com Pix e boleto.', papeis: GESTAO },
+  { para: '/gestao/assinatura', titulo: 'Assinatura do Condlar', icone: 'assinatura', texto: 'O plano do condomínio e as faturas, com Pix e boleto.', papeis: GESTAO },
 ]
 
 /** Ponto de partida da gestão (no celular, é a aba "Gestão"). */

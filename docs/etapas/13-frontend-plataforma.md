@@ -5,13 +5,13 @@
 
 ## Objetivo
 
-O dono do Condomix administra os clientes **pelo app**, sem Swagger: cadastra condomínios, define planos e
+O dono do Condlar administra os clientes **pelo app**, sem Swagger: cadastra condomínios, define planos e
 preços, troca e suspende assinaturas e atende clientes pelo **modo suporte**, que é somente leitura e auditado.
 A API já existia (etapa 6); esta etapa entrega as telas.
 
 ## Painel da plataforma
 
-Quem entra com o papel `ADMIN_PLATAFORMA` (ex.: `admin@condomix.dev`) cai direto no painel. Ele tem um layout
+Quem entra com o papel `ADMIN_PLATAFORMA` (ex.: `admin@condlar.dev`) cai direto no painel. Ele tem um layout
 próprio, separado do app do condomínio:
 - **computador:** menu lateral escuro;
 - **celular:** abas no topo.
@@ -72,9 +72,9 @@ cd frontend && npm test      # frontend: 21 testes (4 novos do modo suporte e do
    mostrou o acesso com início, vencimento e motivo.
 
 ### Para você testar
-Com a API rodando, rode `cd frontend && npm run dev` e abra http://localhost:5173. Entre com o e-mail `admin@condomix.dev` e a senha `condomix123`.
+Com a API rodando, rode `cd frontend && npm run dev` e abra http://localhost:5173. Entre com o e-mail `admin@condlar.dev` e a senha `condlar123`.
 
 ## Pendências
-- **Cobrança da assinatura** do Condomix pelo gateway e situação financeira de cada cliente: etapa 15.
+- **Cobrança da assinatura** do Condlar pelo gateway e situação financeira de cada cliente: etapa 15.
 - **Histórico de assinaturas** de um cliente na tela (a API guarda; falta a visualização).
 - **Encerrar um acesso de suporte antes do prazo** no servidor (hoje o app descarta o token, que vence em 1 hora).

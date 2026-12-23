@@ -42,7 +42,7 @@ export function AceitarConvite() {
   return (
     <div className="flex min-h-dvh flex-col justify-center bg-marca-700 px-4 pb-[max(2.5rem,var(--area-segura-base))] pt-[max(2.5rem,var(--area-segura-topo))]">
       <div className="mx-auto w-full max-w-sm">
-        <h1 className="mb-6 text-center text-2xl font-bold text-white">Convite para o Condomix</h1>
+        <h1 className="mb-6 text-center text-2xl font-bold text-white">Convite para o Condlar</h1>
         <Cartao>
           {!codigo ? <MensagemDeErro erro="Link de convite incompleto. Peça um novo ao síndico." />
             : convite.isPending ? <Carregando />
@@ -59,7 +59,7 @@ export function AceitarConvite() {
                 <Campo rotulo="E-mail" value={c.email} disabled readOnly />
                 {c.jaTemLogin ? (
                   <Campo rotulo="Sua senha atual" type="password" required autoComplete="current-password"
-                    ajuda="Você já tem login no Condomix: este condomínio vai aparecer junto dos outros."
+                    ajuda="Você já tem login no Condlar: este condomínio vai aparecer junto dos outros."
                     value={senha} onChange={(e) => setSenha(e.target.value)} />
                 ) : (
                   <>

@@ -102,10 +102,10 @@ condomínios, agora por mandato.
 
 ## Dados de exemplo (perfil dev, banco novo)
 
-- `sindico@condomix.dev` virou **Carlos Síndico Profissional**:
+- `sindico@condlar.dev` virou **Carlos Síndico Profissional**:
   - mandato **a vencer** no Residencial Exemplo;
   - mandato **prorrogado** no Centro Comercial Exemplo.
-- `morador@condomix.dev` (Ana) passou a ter a pessoa ligada ao login.
+- `morador@condlar.dev` (Ana) passou a ter a pessoa ligada ao login.
 
 Para ver esse cenário no seu banco atual, que foi convertido pela V3, é preciso recriar o banco de
 desenvolvimento. Isso apaga os dados de teste (veja o README). Sem recriar, o síndico aparece com um
@@ -134,11 +134,11 @@ uma linha cada.
 
 ### No Swagger
 
-1. Entre como `sindico@condomix.dev`, escolha o **Residencial Exemplo** e autorize com o token novo.
+1. Entre como `sindico@condlar.dev`, escolha o **Residencial Exemplo** e autorize com o token novo.
 2. Em **Cargos e mandatos → `GET /api/mandatos`**, veja o mandato atual e a situação dele.
 3. Em **Pessoas → `GET /api/pessoas`**, copie o `id` da **Ana Moradora**.
 4. Em **`POST /api/mandatos`**, registre a Ana como `SUBSINDICO`, com `inicio` hoje e `fimPrevisto` daqui a 1 ano.
-5. Entre como `morador@condomix.dev`. Em **`GET /api/eu`**, os `perfis` agora são `["MORADOR", "SUBSINDICO"]`.
+5. Entre como `morador@condlar.dev`. Em **`GET /api/eu`**, os `perfis` agora são `["MORADOR", "SUBSINDICO"]`.
 
 ## Pendências para etapas futuras
 

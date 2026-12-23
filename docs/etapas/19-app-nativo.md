@@ -12,7 +12,7 @@ nada**. A publicação nas lojas vem depois, com mais ajustes e com a API no ar.
 
 | Tema | Decisão |
 |---|---|
-| Nome e identificador | **Condomix**, `br.com.condomix.app` (não muda depois de publicado) |
+| Nome e identificador | **Condlar**, `br.com.condlar.app` (não muda depois de publicado) |
 | Plataformas | **iPhone e Android** juntos (o Android testa quando houver o Android Studio) |
 | Excluir conta | **Apaga o login e mantém o histórico**: o login, as notificações e o push somem; o cadastro e as cobranças ficam com o condomínio |
 | Custo | **Sem conta paga por ora**: no iPhone, pelo Xcode com o Apple ID gratuito (vale 7 dias, sem push nativo) |
@@ -29,7 +29,7 @@ nada**. A publicação nas lojas vem depois, com mais ajustes e com a API no ar.
     `frontend/.env.app`).
 - No app, o **service worker do PWA fica desligado**: o próprio app faz esse papel.
 - **Comportamento de app** (`src/nativo/app.ts`):
-  - links `condomix://tela` (ex.: `condomix://convite?codigo=...`) abrem o app na tela certa;
+  - links `condlar://tela` (ex.: `condlar://convite?codigo=...`) abrem o app na tela certa;
   - o "voltar" do Android volta, e nas telas iniciais fecha o app;
   - a barra de status segue as cores do app;
   - o PDF do boleto abre no navegador do sistema, por cima do app;
@@ -42,7 +42,7 @@ nada**. A publicação nas lojas vem depois, com mais ajustes e com a API no ar.
 
 ### API
 - **CORS** só para o app instalado (`capacitor://localhost` no iPhone, `https://localhost` no Android), configurável
-  em `CONDOMIX_CORS_ORIGENS`. O site não precisa, porque fica na mesma origem da API.
+  em `CONDLAR_CORS_ORIGENS`. O site não precisa, porque fica na mesma origem da API.
 - O proxy do Vite tira o cabeçalho `Origin`: sem isso, o login no `npm run dev` passava a dar 403 com o CORS ligado.
 
 ### Excluir minha conta (exigência da App Store)
@@ -74,7 +74,7 @@ O passo a passo para instalar no seu iPhone com o Apple ID gratuito está no `fr
 4. **Documentos:** na primeira tentativa, não abriam (o download do navegador não funciona no app). Corrigido
    como descrito acima; depois, o documento abriu na pré-visualização do iPhone.
 5. **Conta:** o botão "Excluir minha conta" aparece.
-6. **Link do app:** `condomix://notificacoes`, digitado no Safari, abriu o app direto em Notificações.
+6. **Link do app:** `condlar://notificacoes`, digitado no Safari, abriu o app direto em Notificações.
 7. O **boleto** não foi testado: sem gateway ligado em desenvolvimento, não há PDF de boleto.
 
 ### Problemas da primeira instalação (e a solução)
@@ -86,7 +86,7 @@ O passo a passo para instalar no seu iPhone com o Apple ID gratuito está no `fr
 ## Pendências (para a publicação nas lojas)
 - **Conta paga da Apple** (US$ 99/ano) e **Google Play** (US$ 25), para o TestFlight e as lojas.
 - **Push nativo** (Firebase), como mais um `CanalDeNotificacao`.
-- **Links universais** (`https://app.condomix.com.br/...` abrindo direto no app): exigem a conta paga e o site publicado.
+- **Links universais** (`https://app.condlar.com.br/...` abrindo direto no app): exigem a conta paga e o site publicado.
 - **API no ar** (homologação ou produção, em https), para o app publicado e para a revisão das lojas.
 - **Login de demonstração** para os revisores, capturas de tela e textos das lojas.
 - Revisão jurídica da política de privacidade.

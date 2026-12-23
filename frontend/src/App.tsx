@@ -96,7 +96,7 @@ const rotas = [
 
 const roteador = createBrowserRouter(rotas)
 
-// No app nativo: barra de status, "voltar" do Android e links condomix:// abrindo a tela certa.
+// No app nativo: barra de status, "voltar" do Android e links condlar:// abrindo a tela certa.
 prepararAppNativo((caminho) => roteador.navigate(caminho))
 
 export function App() {

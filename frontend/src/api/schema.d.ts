@@ -29,10 +29,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** A conta do Condomix que recebe as assinaturas: se está ligada e por qual gateway */
+        /** A conta do Condlar que recebe as assinaturas: se está ligada e por qual gateway */
         get: operations["situacao"];
         /**
-         * Ligar a cobrança das assinaturas com a chave de API da conta do Condomix no gateway
+         * Ligar a cobrança das assinaturas com a chave de API da conta do Condlar no gateway
          * @description A chave é conferida no gateway e guardada cifrada. A resposta traz o endereço e o token do aviso (webhook) para cadastrar na conta: o token só aparece agora.
          */
         put: operations["configurar"];
@@ -467,7 +467,7 @@ export interface paths {
         get: operations["conversa"];
         put?: never;
         /**
-         * Escrever para o Condomix como se fosse esse celular
+         * Escrever para o Condlar como se fosse esse celular
          * @description Devolve a conversa com a resposta.
          */
         post: operations["escrever"];
@@ -1486,7 +1486,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Aviso de pagamento do Asaas (configurado na conta do Condomix)
+         * Aviso de pagamento do Asaas (configurado na conta do Condlar)
          * @description Responde 200 para todo aviso autêntico, mesmo os ignorados, para o Asaas não repetir.
          */
         post: operations["aviso_1"];
@@ -1987,7 +1987,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Quando o condomínio aderiu ao Condomix
+         * Quando o condomínio aderiu ao Condlar
          * @description Datas anteriores são recusadas nos registros.
          */
         get: operations["adesao"];
@@ -2040,7 +2040,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** O plano do condomínio e as faturas da assinatura do Condomix */
+        /** O plano do condomínio e as faturas da assinatura do Condlar */
         get: operations["assinatura"];
         put?: never;
         post?: never;
@@ -2484,7 +2484,7 @@ export interface components {
         };
         MensagemSimulada: {
             telefone?: string;
-            doCondomix?: boolean;
+            doCondlar?: boolean;
             tipo?: string;
             texto?: string;
             /** Format: date-time */

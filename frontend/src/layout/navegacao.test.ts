@@ -20,7 +20,7 @@ describe('navegação por papel', () => {
     expect(itensDoCelular(['SINDICO', 'MORADOR', 'ADMINISTRADORA']).length).toBeLessThanOrEqual(5)
   })
 
-  it('só o síndico e a administradora veem a assinatura do Condomix', () => {
+  it('só o síndico e a administradora veem a assinatura do Condlar', () => {
     expect(rotas(itensVisiveis(['SINDICO']))).toContain('/gestao/assinatura')
     expect(rotas(itensVisiveis(['CONSELHEIRO']))).not.toContain('/gestao/assinatura')
   })

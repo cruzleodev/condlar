@@ -1,4 +1,4 @@
-# condomix
+# condlar
 Sistema de gestão de condomínios (SaaS)
 
 ## Requisitos
@@ -6,7 +6,7 @@ Sistema de gestão de condomínios (SaaS)
 - Docker Desktop (rodando)
 
 ## Rodando localmente
-Rode a classe `CondomixApplication` no IntelliJ (ou `./mvnw spring-boot:run`).
+Rode a classe `CondlarApplication` no IntelliJ (ou `./mvnw spring-boot:run`).
 O Spring Boot sobe o PostgreSQL definido em `compose.yaml` automaticamente.
 
 - API: http://localhost:8080
@@ -14,10 +14,10 @@ O Spring Boot sobe o PostgreSQL definido em `compose.yaml` automaticamente.
 - Swagger: http://localhost:8080/swagger-ui/index.html
 
 ### Logins de exemplo (perfil dev)
-Criados na primeira execução. Senha: `condomix123`.
-- `sindico@condomix.dev`: síndico profissional de 2 condomínios (mandato "a vencer" em um, "prorrogado" no outro)
-- `morador@condomix.dev`: morador de 1 condomínio
-- `admin@condomix.dev`: administrador da plataforma (rotas `/api/plataforma/**`)
+Criados na primeira execução. Senha: `condlar123`.
+- `sindico@condlar.dev`: síndico profissional de 2 condomínios (mandato "a vencer" em um, "prorrogado" no outro)
+- `morador@condlar.dev`: morador de 1 condomínio
+- `admin@condlar.dev`: administrador da plataforma (rotas `/api/plataforma/**`)
 
 ### App (frontend)
 Com a API rodando: `cd frontend && npm install && npm run dev` → http://localhost:5173.
@@ -32,8 +32,8 @@ boleto no sandbox do Asaas e WhatsApp. Passo a passo em [docs/teste-completo-loc
 |---|---|
 | Host | localhost |
 | Porta | 5432 |
-| Banco | condomix |
-| Usuário / senha | condomix / condomix |
+| Banco | condlar |
+| Usuário / senha | condlar / condlar |
 
 ### Recriar o banco de desenvolvimento
 Apaga **todos** os dados locais (inclusive os arquivos enviados) e recria os dados de exemplo na próxima execução:

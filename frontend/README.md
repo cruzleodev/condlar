@@ -1,6 +1,6 @@
-# Condomix — frontend (PWA)
+# Condlar — frontend (PWA)
 
-App do Condomix para celular (e computador), em React + TypeScript. Instala pelo navegador do celular
+App do Condlar para celular (e computador), em React + TypeScript. Instala pelo navegador do celular
 como um app (PWA) e, mais tarde, vai para as lojas com o Capacitor.
 
 ## Rodando
@@ -46,7 +46,7 @@ O mesmo frontend vira app nativo pelo [Capacitor](https://capacitorjs.com) (`cap
    `npm run app:ios:dev`. O Xcode abre sozinho.
 4. No Xcode, no painel da esquerda, clique em **App** (o ícone azul do projeto) → aba **Signing & Capabilities** →
    em **Team**, escolha **Add an Account…** e entre com o seu Apple ID; depois escolha **Seu Nome (Personal Team)**.
-   Se o Xcode reclamar do identificador, troque o **Bundle Identifier** para algo só seu (ex.: `br.com.condomix.app.leonardo`).
+   Se o Xcode reclamar do identificador, troque o **Bundle Identifier** para algo só seu (ex.: `br.com.condlar.app.leonardo`).
 5. No alto do Xcode, escolha o seu iPhone como destino e clique em **▶ (Run)**.
 6. Na primeira vez, o iPhone avisa que o desenvolvedor não é confiável: **Ajustes → Geral → VPN e Gerenciamento de
    Dispositivo** → toque no seu Apple ID → **Confiar**. Rode de novo pelo Xcode.

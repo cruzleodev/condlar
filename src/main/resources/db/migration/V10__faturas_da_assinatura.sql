@@ -1,4 +1,4 @@
--- Etapa 16: o Condomix cobra a assinatura dos condomínios pelo gateway.
+-- Etapa 16: o Condlar cobra a assinatura dos condomínios pelo gateway.
 
 -- Teste grátis com prazo: ao fim, a assinatura vira ativa sozinha e começa a ser faturada.
 -- Vazio = teste sem prazo (o administrador ativa à mão).
@@ -20,7 +20,7 @@ ALTER TABLE evento_assinatura ADD CONSTRAINT evento_assinatura_tipo_check CHECK 
     'PRAZO_DO_TESTE', 'FIM_DO_TESTE', 'SUSPENSAO_POR_FALTA_DE_PAGAMENTO', 'REATIVACAO_APOS_PAGAMENTO'));
 ALTER TABLE evento_assinatura ADD COLUMN fim_do_teste date;
 
--- A conta do Condomix no gateway, que recebe as assinaturas. Uma só (dado da plataforma, sem tenant_id).
+-- A conta do Condlar no gateway, que recebe as assinaturas. Uma só (dado da plataforma, sem tenant_id).
 CREATE TABLE conta_de_recebimento (
     id                uuid          PRIMARY KEY DEFAULT uuidv7(),
     unica             boolean       NOT NULL DEFAULT true UNIQUE CHECK (unica),

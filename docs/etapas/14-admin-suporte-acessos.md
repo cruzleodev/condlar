@@ -34,14 +34,14 @@ pela chave primária, em tabelas da plataforma (sem `tenant_id`).
 ### Bloqueio
 - O bloqueio vale para **o login inteiro**: um síndico profissional bloqueado perde o acesso a todos os condomínios dele.
   A tela avisa quantos condomínios o login tem.
-- No login, o bloqueado vê "Seu acesso está bloqueado. Fale com o suporte do Condomix.". A mensagem só aparece para
+- No login, o bloqueado vê "Seu acesso está bloqueado. Fale com o suporte do Condlar.". A mensagem só aparece para
   quem acertou a senha; com a senha errada, continua "E-mail ou senha inválidos".
 
 ### Síndico
 - **Novo convite:** só para o síndico que ainda não criou o login. O convite anterior deixa de valer.
 - **Troca de síndico:** registra o mandato do novo síndico (o anterior termina na véspera da posse) e gera o convite.
   Se o novo síndico já for uma pessoa do condomínio (mesmo CPF/CNPJ), o cadastro dele é aproveitado, sem duplicar. Se ele
-  já tem login no Condomix, não há convite: o acesso de síndico vem do mandato.
+  já tem login no Condlar, não há convite: o acesso de síndico vem do mandato.
 - O mandato continua limitado a 2 anos (Código Civil, art. 1.347).
 
 ### Histórico da assinatura
@@ -64,10 +64,10 @@ cd frontend && npm test      # frontend: 23 testes
 
 ### Verificado no navegador (banco temporário, computador e celular)
 1. **Página do cliente:** troquei o Residencial Exemplo para anual e ativa, suspendi e reativei. O histórico mostrou as três
-   mudanças com `admin@condomix.dev` e a entrada inicial como "Sistema".
+   mudanças com `admin@condlar.dev` e a entrada inicial como "Sistema".
 2. **Síndico:** registrei uma nova síndica, e o convite apareceu. O cartão mostrou "Convite vale até 26/11/2026"; gerei um
    novo link, que substituiu o anterior.
-3. **Logins:** bloqueei o `morador@condomix.dev`. O token que ele já tinha passou a receber 401, e o login respondeu
+3. **Logins:** bloqueei o `morador@condlar.dev`. O token que ele já tinha passou a receber 401, e o login respondeu
    "Seu acesso está bloqueado...". Depois de desbloquear, ele entrou de novo.
 4. **Suporte:** entrei no Residencial Exemplo e cliquei em "Voltar ao painel". O token de suporte passou a receber 401
    e a auditoria mostrou "Encerrado em". No celular, o botão "Encerrar" da auditoria também funcionou.

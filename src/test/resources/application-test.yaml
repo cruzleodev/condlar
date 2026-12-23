@@ -1,8 +1,8 @@
 # Perfil usado pelos testes automatizados.
-condomix:
+condlar:
   seguranca:
     jwt:
-      segredo: segredo-dos-testes-automatizados-do-condomix
+      segredo: segredo-dos-testes-automatizados-do-condlar
   cofre:
     chave: GlsNGp9TkO+ILOpisWthqO+aIhwaUCmfDazlIddZbK8=
   gateway:

@@ -71,10 +71,10 @@ condomínio, vários condomínios, senha errada).
 
 ### No navegador (verificado em tamanho de celular, 375×812)
 1. Com a API rodando, `cd frontend && npm run dev` e abra http://localhost:5173.
-2. Entre com `sindico@condomix.dev`, que mostra a escolha de condomínio. Escolha o **Residencial Exemplo**: aparece
+2. Entre com `sindico@condlar.dev`, que mostra a escolha de condomínio. Escolha o **Residencial Exemplo**: aparece
    o Início com os documentos e o saldo da conta.
 3. Em **Documentos**, busque `convencao` (sem acento).
-4. Em **Conta → Sair**, entre com `morador@condomix.dev`: entra direto e mostra "A-101 · Proprietário".
+4. Em **Conta → Sair**, entre com `morador@condlar.dev`: entra direto e mostra "A-101 · Proprietário".
 
 Para instalar no celular, o app precisa estar publicado com HTTPS (etapa de publicação). No computador, o
 Chrome já oferece "Instalar" com o app em produção (`npm run build && npx vite preview`).

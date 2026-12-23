@@ -43,7 +43,7 @@ function montar(inicio: string) {
   return roteador
 }
 
-describe('assinatura do Condomix: condomínio suspenso por falta de pagamento', () => {
+describe('assinatura do Condlar: condomínio suspenso por falta de pagamento', () => {
   beforeEach(() => guardar({
     token: TOKEN,
     condominios: [{ id: 'c1', nome: 'Residencial Azul', perfis: ['SINDICO'], pagamentoPendente: true }],
@@ -59,7 +59,7 @@ describe('assinatura do Condomix: condomínio suspenso por falta de pagamento', 
     })
     const roteador = montar('/gestao/cobrancas')
 
-    expect(await screen.findByText('O acesso ao Condomix está suspenso por falta de pagamento.')).toBeInTheDocument()
+    expect(await screen.findByText('O acesso ao Condlar está suspenso por falta de pagamento.')).toBeInTheDocument()
     expect(roteador.state.location.pathname).toBe('/gestao/assinatura')
     // A tabela tem a versão do computador e a do celular: o texto aparece nas duas.
     expect(screen.getAllByText('Venceu em 26/10/2026').length).toBeGreaterThan(0)
@@ -80,7 +80,7 @@ describe('assinatura do Condomix: condomínio suspenso por falta de pagamento', 
       }),
     })
     const roteador = montar('/gestao/assinatura')
-    await screen.findByText('O acesso ao Condomix está suspenso por falta de pagamento.')
+    await screen.findByText('O acesso ao Condlar está suspenso por falta de pagamento.')
 
     pago = true // a tela confere de novo a cada 5 segundos
 

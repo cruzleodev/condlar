@@ -6,13 +6,13 @@ spring:
     host: localhost   # o Mailpit do compose.yaml: os e-mails aparecem em http://localhost:8025, nada sai de verdade
     port: 1025
 
-condomix:
+condlar:
   admin:
-    email: admin@condomix.dev
-    senha: condomix123
+    email: admin@condlar.dev
+    senha: condlar123
   seguranca:
     jwt:
-      segredo: segredo-de-desenvolvimento-condomix-nao-usar-em-producao
+      segredo: segredo-de-desenvolvimento-condlar-nao-usar-em-producao
   cofre:
     chave: nBNQtlM37It7vJXlafF96D8wnkqU1paJYH+8h527xGs=
   gateway:
@@ -22,4 +22,4 @@ condomix:
   dev:
     # Cria condomínios e usuários de exemplo na primeira execução (ver DadosDeDesenvolvimento).
     dados-exemplo: true
-    senha: condomix123
+    senha: condlar123

@@ -7,11 +7,11 @@
 
 O condomínio sabe **quanto cada unidade deve, quem pagou e quem está atrasado**, sem depender de banco.
 Serve para os três cenários:
-- a administradora gera os boletos, e o Condomix importa os dados;
+- a administradora gera os boletos, e o Condlar importa os dados;
 - o síndico controla tudo manualmente;
-- daqui a duas etapas, o Condomix gera os boletos pelo gateway.
+- daqui a duas etapas, o Condlar gera os boletos pelo gateway.
 
-A assinatura que o condomínio paga ao Condomix **não** entra aqui: ela é outro dinheiro, de outro módulo (etapa 11).
+A assinatura que o condomínio paga ao Condlar **não** entra aqui: ela é outro dinheiro, de outro módulo (etapa 11).
 
 ## Configuração da taxa
 
@@ -151,7 +151,7 @@ Os testes encontraram e corrigiram, antes do commit:
 2. **Financeiro: geração mensal → `POST /api/financeiro/geracoes/simulacao`**: `{"competencia": "2026-12", "valorOrdinariaTotal": 5000}`.
 3. Se o resultado estiver certo, use o mesmo corpo em **`POST /api/financeiro/geracoes`**.
 4. **Financeiro: cobranças → `GET /api/cobrancas`** e **`POST /api/cobrancas/{id}/pagamento`** com `{"forma": "PIX"}`.
-5. Como `morador@condomix.dev`: **`GET /api/eu/cobrancas`**.
+5. Como `morador@condlar.dev`: **`GET /api/eu/cobrancas`**.
 
 ## Pendências para etapas futuras
 - **Caixa, despesas e balancete** (etapa 9). Os pagamentos registrados aqui vão alimentar o caixa.

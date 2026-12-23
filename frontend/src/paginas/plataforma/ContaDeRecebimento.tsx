@@ -14,8 +14,8 @@ type Ambiente = 'SANDBOX' | 'PRODUCAO'
 const CHAVE = ['plataforma', 'recebimento']
 
 /**
- * A conta do Condomix no gateway, que recebe as assinaturas dos clientes. O administrador cola a chave de API
- * da conta Asaas do Condomix e cadastra lá o aviso (webhook) com o endereço e o token mostrados uma vez.
+ * A conta do Condlar no gateway, que recebe as assinaturas dos clientes. O administrador cola a chave de API
+ * da conta Asaas do Condlar e cadastra lá o aviso (webhook) com o endereço e o token mostrados uma vez.
  */
 export function ContaDeRecebimento() {
   const cache = useQueryClient()
@@ -27,7 +27,7 @@ export function ContaDeRecebimento() {
     onSuccess: () => cache.invalidateQueries({ queryKey: CHAVE }),
   })
 
-  const titulo = 'Conta do Condomix no Asaas'
+  const titulo = 'Conta do Condlar no Asaas'
   if (situacao.isPending) return <Cartao titulo={titulo}><Carregando /></Cartao>
   if (situacao.isError) return <Cartao titulo={titulo}><MensagemDeErro erro={situacao.error} /></Cartao>
   const c = situacao.data.conta
@@ -38,7 +38,7 @@ export function ContaDeRecebimento() {
       <Cartao titulo="Cobrança das assinaturas ligada">
         <div className="space-y-3 text-sm">
           <p className="text-slate-600">
-            Falta um passo: na conta Asaas <strong>do Condomix</strong>, em <strong>Integrações → Webhooks</strong>, crie um
+            Falta um passo: na conta Asaas <strong>do Condlar</strong>, em <strong>Integrações → Webhooks</strong>, crie um
             webhook de <strong>cobranças</strong> com o endereço e o token abaixo. É ele que avisa quando um condomínio paga.
           </p>
           <TextoParaCopiar rotulo="Endereço do webhook" texto={aviso.url ?? ''} />
@@ -95,8 +95,8 @@ function Configuracao({ disponiveis, aoTerminar, aoCancelar }: {
     <Cartao titulo="Ligar a cobrança das assinaturas">
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); salvar.mutate() }} className="space-y-3">
         <p className="text-sm text-slate-600">
-          Use a chave de API da conta Asaas <strong>do Condomix</strong> (em Integrações → Chaves de API), a que recebe as
-          mensalidades. O Condomix confere a chave e guarda cifrada.
+          Use a chave de API da conta Asaas <strong>do Condlar</strong> (em Integrações → Chaves de API), a que recebe as
+          mensalidades. O Condlar confere a chave e guarda cifrada.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           <Selecao rotulo="Gateway" value={gateway} onChange={(e) => setGateway(e.target.value as Gateway)}

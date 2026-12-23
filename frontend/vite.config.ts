@@ -28,8 +28,8 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['icone.svg'],
       manifest: {
-        name: 'Condomix',
-        short_name: 'Condomix',
+        name: 'Condlar',
+        short_name: 'Condlar',
         description: 'Gestão de condomínios: documentos, cobranças e prestação de contas.',
         lang: 'pt-BR',
         theme_color: '#0f766e',

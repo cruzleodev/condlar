@@ -11,7 +11,7 @@ const ITENS: { para: string; rotulo: string; curto?: string; icone: NomeDoIcone;
   { para: '/plataforma/suporte', rotulo: 'Suporte', icone: 'suporte' },
 ]
 
-/** Painel do administrador do Condomix: menu lateral no computador e barra embaixo no celular, como no app do condomínio. */
+/** Painel do administrador do Condlar: menu lateral no computador e barra embaixo no celular, como no app do condomínio. */
 export function LayoutDaPlataforma() {
   const { email, sair, condominios } = useSessao()
   const { pathname } = useLocation()
@@ -21,7 +21,7 @@ export function LayoutDaPlataforma() {
     <div className="min-h-dvh md:flex">
       <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col md:bg-slate-900 md:text-white">
         <div className="px-5 py-5">
-          <p className="flex items-center gap-2 text-lg font-bold"><img src="/icone.svg" alt="" className="h-8 w-8 rounded-lg" /> Condomix</p>
+          <p className="flex items-center gap-2 text-lg font-bold"><img src="/icone.svg" alt="" className="h-8 w-8 rounded-lg" /> Condlar</p>
           <p className="mt-3 text-sm font-medium text-slate-300">Administração da plataforma</p>
         </div>
         <nav aria-label="Menu da plataforma" className="flex-1 space-y-1 px-3">
@@ -41,7 +41,7 @@ export function LayoutDaPlataforma() {
 
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col md:ml-64">
         <header className="sticky top-0 z-10 flex items-center justify-between bg-slate-900 px-4 pb-3 pt-[max(0.75rem,var(--area-segura-topo))] text-white md:hidden">
-          <p className="font-semibold">Condomix · Plataforma</p>
+          <p className="font-semibold">Condlar · Plataforma</p>
           <button onClick={sair} className="text-sm text-slate-300 underline">Sair</button>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-4 md:px-8 md:py-8">

@@ -52,7 +52,7 @@ export function Logins() {
             { titulo: 'E-mail', valor: (l) => (
               <span>
                 <span className="font-medium">{l.email}</span>
-                {l.administradorDaPlataforma && <span className="block text-xs text-slate-500">Administrador do Condomix</span>}
+                {l.administradorDaPlataforma && <span className="block text-xs text-slate-500">Administrador do Condlar</span>}
               </span>
             ) },
             { titulo: 'Condomínios', valor: (l) => (l.condominios ?? []).length === 0 ? '—' : (

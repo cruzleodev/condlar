@@ -1,6 +1,6 @@
 spring:
   application:
-    name: condomix
+    name: condlar
 
   profiles:
     default: dev   # sem perfil definido, roda como desenvolvimento. Em produção: SPRING_PROFILES_ACTIVE=prod
@@ -15,9 +15,9 @@ spring:
       max-request-size: 21MB
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/condomix}
-    username: ${DB_USER:condomix}
-    password: ${DB_PASSWORD:condomix}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/condlar}
+    username: ${DB_USER:condlar}
+    password: ${DB_PASSWORD:condlar}
 
   jpa:
     open-in-view: false
@@ -56,46 +56,46 @@ management:
     mail:
       enabled: false   # o e-mail fora do ar não derruba a API: as notificações tentam de novo sozinhas
 
-condomix:
+condlar:
   seguranca:
     jwt:
       segredo: ${JWT_SEGREDO:}   # obrigatório, mínimo 32 bytes. Em desenvolvimento vem do application-dev.yaml
       validade: 12h
-      emissor: condomix
+      emissor: condlar
   armazenamento:
     diretorio: ${ARMAZENAMENTO_DIRETORIO:./dados/arquivos}   # onde os arquivos enviados ficam (desenvolvimento)
   admin:
     # Primeiro administrador da plataforma, criado ao subir se ainda não houver nenhum.
-    email: ${CONDOMIX_ADMIN_EMAIL:}
-    senha: ${CONDOMIX_ADMIN_SENHA:}
+    email: ${CONDLAR_ADMIN_EMAIL:}
+    senha: ${CONDLAR_ADMIN_SENHA:}
   convite:
     validade: 7d
-    endereco-do-app: ${CONDOMIX_ENDERECO_CONVITE:http://localhost:5173/convite}
+    endereco-do-app: ${CONDLAR_ENDERECO_CONVITE:http://localhost:5173/convite}
   suporte:
     validade: 1h
   cofre:
-    chave: ${CONDOMIX_COFRE_CHAVE:}   # 32 bytes em Base64; cifra as chaves de API dos gateways
+    chave: ${CONDLAR_COFRE_CHAVE:}   # 32 bytes em Base64; cifra as chaves de API dos gateways
   gateway:
     simulado: false   # gateway de mentira, só para desenvolvimento e testes
     # Endereço público da API, para montar a URL de aviso (webhook) que o gateway chama.
-    endereco-publico: ${CONDOMIX_ENDERECO_PUBLICO:http://localhost:8080}
+    endereco-publico: ${CONDLAR_ENDERECO_PUBLICO:http://localhost:8080}
     processador:
       ativo: true
       intervalo: 10s   # de quanto em quanto tempo os boletos pendentes são emitidos ou cancelados no gateway
   cors:
-    origens: ${CONDOMIX_CORS_ORIGENS:capacitor://localhost,https://localhost}   # o app instalado (iPhone e Android)
+    origens: ${CONDLAR_CORS_ORIGENS:capacitor://localhost,https://localhost}   # o app instalado (iPhone e Android)
   whatsapp:
     # desligado (padrão), simulado (testes, nada sai) ou meta (a API oficial, WhatsApp Cloud API)
-    provedor: ${CONDOMIX_WHATSAPP_PROVEDOR:desligado}
-    numero-id: ${CONDOMIX_WHATSAPP_NUMERO_ID:}                     # Phone number ID, na Meta
-    token: ${CONDOMIX_WHATSAPP_TOKEN:}                             # token de acesso permanente (segredo)
-    segredo-do-app: ${CONDOMIX_WHATSAPP_SEGREDO_DO_APP:}           # confere a assinatura do webhook (segredo)
-    token-de-verificacao: ${CONDOMIX_WHATSAPP_TOKEN_DE_VERIFICACAO:} # combinado com a Meta ao ligar o webhook
-    modelo-do-aviso: ${CONDOMIX_WHATSAPP_MODELO_DO_AVISO:aviso_condomix}
+    provedor: ${CONDLAR_WHATSAPP_PROVEDOR:desligado}
+    numero-id: ${CONDLAR_WHATSAPP_NUMERO_ID:}                     # Phone number ID, na Meta
+    token: ${CONDLAR_WHATSAPP_TOKEN:}                             # token de acesso permanente (segredo)
+    segredo-do-app: ${CONDLAR_WHATSAPP_SEGREDO_DO_APP:}           # confere a assinatura do webhook (segredo)
+    token-de-verificacao: ${CONDLAR_WHATSAPP_TOKEN_DE_VERIFICACAO:} # combinado com a Meta ao ligar o webhook
+    modelo-do-aviso: ${CONDLAR_WHATSAPP_MODELO_DO_AVISO:aviso_condlar}
   notificacoes:
-    endereco-do-app: ${CONDOMIX_ENDERECO_DO_APP:http://localhost:5173}   # links dos e-mails e do push
-    remetente: ${CONDOMIX_EMAIL_REMETENTE:Condomix <avisos@condomix.com.br>}
-    contato-push: ${CONDOMIX_CONTATO_PUSH:mailto:suporte@condomix.com.br}  # exigido pelos serviços de push
+    endereco-do-app: ${CONDLAR_ENDERECO_DO_APP:http://localhost:5173}   # links dos e-mails e do push
+    remetente: ${CONDLAR_EMAIL_REMETENTE:Condlar <avisos@condlar.com.br>}
+    contato-push: ${CONDLAR_CONTATO_PUSH:mailto:suporte@condlar.com.br}  # exigido pelos serviços de push
     intervalo-da-entrega: 15s   # de quanto em quanto tempo os e-mails e pushes pendentes saem
   lembretes:
     horario: "0 0 8 * * *"   # todo dia às 8h: cobrança vencendo, reserva amanhã, fatura atrasada, fim do teste

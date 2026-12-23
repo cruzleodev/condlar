@@ -10,8 +10,8 @@ import type { CapacitorConfig } from '@capacitor/cli'
 const servidorDeDesenvolvimento = process.env.CAP_SERVIDOR
 
 const config: CapacitorConfig = {
-  appId: 'br.com.condomix.app',
-  appName: 'Condomix',
+  appId: 'br.com.condlar.app',
+  appName: 'Condlar',
   webDir: 'dist',
   backgroundColor: '#0f766e',
   server: servidorDeDesenvolvimento

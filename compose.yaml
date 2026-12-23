@@ -4,18 +4,18 @@
 services:
   postgres:
     image: postgres:18-alpine
-    container_name: condomix-postgres
+    container_name: condlar-postgres
     environment:
-      POSTGRES_DB: condomix
-      POSTGRES_USER: condomix
-      POSTGRES_PASSWORD: condomix
+      POSTGRES_DB: condlar
+      POSTGRES_USER: condlar
+      POSTGRES_PASSWORD: condlar
       TZ: America/Belem
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U condomix -d condomix"]
+      test: ["CMD-SHELL", "pg_isready -U condlar -d condlar"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -23,7 +23,7 @@ services:
   # Servidor de e-mail de mentira: recebe os e-mails do app e mostra em http://localhost:8025 (nada sai de verdade).
   mailpit:
     image: axllent/mailpit:v1.27
-    container_name: condomix-mailpit
+    container_name: condlar-mailpit
     ports:
       - "1025:1025"
       - "8025:8025"

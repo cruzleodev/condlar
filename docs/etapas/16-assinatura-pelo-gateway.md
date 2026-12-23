@@ -1,19 +1,19 @@
-# Etapa 16 — Cobrança da assinatura do Condomix pelo gateway
+# Etapa 16 — Cobrança da assinatura do Condlar pelo gateway
 
 - **Branch:** `feature/assinatura-gateway` (criada a partir de `desenvolvimento`)
 - **Concluída em:** 19/11/2026
 
 ## Objetivo
 
-O Condomix cobra sozinho a assinatura de cada condomínio, por boleto e Pix, na conta Asaas do próprio Condomix.
+O Condlar cobra sozinho a assinatura de cada condomínio, por boleto e Pix, na conta Asaas do próprio Condlar.
 O síndico paga pelo app, e quem atrasa demais tem o acesso suspenso até pagar.
-Na etapa 15 o dinheiro ia **do morador para o condomínio**; agora vai **do condomínio para o Condomix**.
+Na etapa 15 o dinheiro ia **do morador para o condomínio**; agora vai **do condomínio para o Condlar**.
 
 ## Decisões (tomadas com você no início da etapa)
 
 | Tema | Decisão |
 |---|---|
-| Conta que recebe | A chave de API da **conta Asaas do Condomix** é colada no painel (Faturas → Conta do Condomix no Asaas) e guardada **cifrada**, como a dos condomínios. Dá para trocar sem reiniciar o servidor |
+| Conta que recebe | A chave de API da **conta Asaas do Condlar** é colada no painel (Faturas → Conta do Condlar no Asaas) e guardada **cifrada**, como a dos condomínios. Dá para trocar sem reiniciar o servidor |
 | Início da cobrança | **Teste grátis de 30 dias** para cliente novo. Ao fim, a assinatura fica **ativa sozinha** e sai a primeira fatura. O prazo de cada cliente pode ser mudado (ou ficar sem prazo) |
 | Atraso | O síndico vê um aviso desde o vencimento. Com **15 dias de atraso** o acesso é **suspenso sozinho**, e volta sozinho quando a fatura é paga |
 | Troca de plano | **Vale na próxima fatura**: o período já faturado fica como está, sem proporcional |
@@ -30,7 +30,7 @@ Na etapa 15 o dinheiro ia **do morador para o condomínio**; agora vai **do cond
 1. Os testes grátis que chegaram ao fim viram assinaturas **ativas** (histórico: "Fim do teste: passou a pagar").
 2. Cada assinatura ativa de um condomínio não suspenso ganha a fatura do próximo período, quando chega a hora. O valor é o preço do plano na periodicidade.
    - Plano **sem preço** não gera fatura (fica no log).
-   - **Sem a conta do Condomix ligada**, nenhuma fatura é gerada e ninguém é suspenso.
+   - **Sem a conta do Condlar ligada**, nenhuma fatura é gerada e ninguém é suspenso.
 3. Quem tem fatura emitida há mais de 15 dias do vencimento é **suspenso por falta de pagamento**.
 
 Repetir a rotina no mesmo dia não gera nada de novo. O banco também impede faturar o mesmo período duas vezes. O
@@ -40,9 +40,9 @@ painel tem o botão **"Rodar a cobrança agora"** para não esperar a próxima h
 - A `EmissaoDeFaturas` emite o boleto (com Pix) **fora da transação do banco**, a cada 10 segundos.
   - O pagador é o **condomínio**, pelo **CNPJ**.
   - Sem CNPJ, a fatura fica "Com problema", com o motivo; o administrador cadastra o CNPJ e clica em "Tentar de novo".
-- O boleto sai com multa de 2% e juros de 1% ao mês (`condomix.faturamento.multa-percentual` e `juros-mensal-percentual`).
-- O Asaas avisa em `POST /api/avisos/asaas/assinaturas`, com o token da conta do Condomix no cabeçalho `asaas-access-token`.
-  - O Condomix **confere o pagamento na API do Asaas** antes de dar baixa.
+- O boleto sai com multa de 2% e juros de 1% ao mês (`condlar.faturamento.multa-percentual` e `juros-mensal-percentual`).
+- O Asaas avisa em `POST /api/avisos/asaas/assinaturas`, com o token da conta do Condlar no cabeçalho `asaas-access-token`.
+  - O Condlar **confere o pagamento na API do Asaas** antes de dar baixa.
   - Aviso repetido não faz nada.
   - Pago, se não sobrar outra fatura além da tolerância, o acesso **volta sozinho**.
 
@@ -64,28 +64,28 @@ Se era essa a fatura que mantinha o acesso suspenso, o acesso volta.
 
 | Tela | O que mudou |
 |---|---|
-| **Faturas** (plataforma, novo menu) | **Conta do Condomix no Asaas**: ligar com a chave, conferida na hora, e o endereço e o token do webhook mostrados uma vez. Também "Como a cobrança funciona", com o botão "Rodar a cobrança agora". As faturas de todos os clientes têm filtros (em atraso, em aberto, com problema, pagas, todas) e as ações 2ª via, Tentar de novo, Cancelar e, só no simulado, Simular pagamento |
+| **Faturas** (plataforma, novo menu) | **Conta do Condlar no Asaas**: ligar com a chave, conferida na hora, e o endereço e o token do webhook mostrados uma vez. Também "Como a cobrança funciona", com o botão "Rodar a cobrança agora". As faturas de todos os clientes têm filtros (em atraso, em aberto, com problema, pagas, todas) e as ações 2ª via, Tentar de novo, Cancelar e, só no simulado, Simular pagamento |
 | **Página do cliente** (plataforma) | Na seção Assinatura, **"Teste grátis até"**, com o botão "mudar". Seção nova **Dados para a fatura** (CNPJ, e-mail e telefone; sem CNPJ, o aviso em vermelho). Seção **Faturas da assinatura**. O acesso mostra o motivo da suspensão. O histórico tem os novos acontecimentos e mostra o prazo do teste |
 | **Clientes** (plataforma) | "Suspenso (pagamento)" para quem foi suspenso pela rotina |
-| **Assinatura do Condomix** (gestão: síndico e administradora) | O plano, o valor e o teste grátis. As faturas em aberto e pagas, com **Pix e boleto** ("Pagar com Pix ou boleto"). Também tem o atalho na tela Gestão |
-| **Aviso no alto do app** (gestão) | "A fatura do Condomix venceu em… Se não for paga, o acesso será suspenso em…", com o link **Pagar agora** |
-| **Escolher o condomínio** | O suspenso por falta de pagamento aparece com "Acesso suspenso: entre para pagar a fatura do Condomix" |
+| **Assinatura do Condlar** (gestão: síndico e administradora) | O plano, o valor e o teste grátis. As faturas em aberto e pagas, com **Pix e boleto** ("Pagar com Pix ou boleto"). Também tem o atalho na tela Gestão |
+| **Aviso no alto do app** (gestão) | "A fatura do Condlar venceu em… Se não for paga, o acesso será suspenso em…", com o link **Pagar agora** |
+| **Escolher o condomínio** | O suspenso por falta de pagamento aparece com "Acesso suspenso: entre para pagar a fatura do Condlar" |
 
 ## Arquitetura (SOLID)
 - **Módulo novo `pagamentos`** (O, L, D): a interface `GatewayDePagamento`, as implementações Asaas e simulada e o teste de
   contrato saíram do `financeiro`. Agora o financeiro e o faturamento usam a mesma ligação, cada um com a credencial da própria
   conta, sem um depender do outro. O botão de simulação usa a interface `SimuladorDePagamentos`.
 - **Módulo novo `faturamento`**: `Fatura` (com `tenant_id`, para o síndico ver só as suas), `ContaDeRecebimento` (a única conta do
-  Condomix, sem tenant), a rotina, a emissão, a baixa e a tela do síndico (`/api/assinatura`).
+  Condlar, sem tenant), a rotina, a emissão, a baixa e a tela do síndico (`/api/assinatura`).
 - **`AssinaturasParaFaturamento`** (I): a porta da plataforma só com o que o faturamento precisa: testes vencidos, quem paga e
   quanto, quem é o pagador, suspender e reativar.
 - **`Periodicidade`** sabe quantos meses cobre e qual preço do plano usar (comportamento no enum, sem `switch`).
-- O painel (`administracao`) só fala com `FaturasDosClientes` e `ContaDoCondomixNoGateway`.
+- O painel (`administracao`) só fala com `FaturasDosClientes` e `ContaDoCondlarNoGateway`.
 
 ## Configuração
-Nada de novo para produção, além do que a etapa 15 já pede: `CONDOMIX_COFRE_CHAVE` (cifra também a chave do Condomix) e
-`CONDOMIX_ENDERECO_PUBLICO` (endereço do webhook). A rotina e a emissão rodam sozinhas; nos testes ficam desligadas
-(`condomix.faturamento.automatico: false`).
+Nada de novo para produção, além do que a etapa 15 já pede: `CONDLAR_COFRE_CHAVE` (cifra também a chave do Condlar) e
+`CONDLAR_ENDERECO_PUBLICO` (endereço do webhook). A rotina e a emissão rodam sozinhas; nos testes ficam desligadas
+(`condlar.faturamento.automatico: false`).
 
 ## Como verificar
 
@@ -95,7 +95,7 @@ cd frontend && npm test      # frontend: 30 testes
 ```
 
 ### Verificado no navegador (banco temporário, computador e celular)
-1. **Painel → Faturas:** liguei a conta do Condomix no gateway simulado. O painel mostrou o endereço
+1. **Painel → Faturas:** liguei a conta do Condlar no gateway simulado. O painel mostrou o endereço
    (`/api/avisos/simulado/assinaturas`) e o token.
 2. **Residencial Exemplo:**
    - em Dados para a fatura, cadastrei o CNPJ;
@@ -113,10 +113,10 @@ cd frontend && npm test      # frontend: 30 testes
      pagamento → Reativado: fatura paga.
 
 ## Pendências
-- **Testar no sandbox do Asaas** com a conta de testes do Condomix, junto com a pendência da etapa 15.
+- **Testar no sandbox do Asaas** com a conta de testes do Condlar, junto com a pendência da etapa 15.
 - **Avisos por e-mail e push** (fatura disponível, vencendo, atrasada, acesso suspenso): etapa de notificações. Hoje o
   síndico só vê no app.
-- **Nota fiscal** do Condomix (NFS-e) para cada fatura paga: o Asaas emite, mas ainda não está ligado.
+- **Nota fiscal** do Condlar (NFS-e) para cada fatura paga: o Asaas emite, mas ainda não está ligado.
 - **Módulos adicionais** (ex.: WhatsApp): a fatura cobra só o plano base. Os adicionais entram quando forem contratáveis.
 - **Mais de um servidor:** como na etapa 15, a rotina e a emissão supõem uma instância só.
-- **Lembrete:** ao preparar homologação e produção, rever onde guardar a `CONDOMIX_COFRE_CHAVE` (uma por ambiente).
+- **Lembrete:** ao preparar homologação e produção, rever onde guardar a `CONDLAR_COFRE_CHAVE` (uma por ambiente).
