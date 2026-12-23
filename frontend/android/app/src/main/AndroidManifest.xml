@@ -19,12 +19,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Links condomix://tela (ex.: condomix://convite?codigo=...) abrem o app na tela certa. -->
+            <!-- Links condlar://tela (ex.: condlar://convite?codigo=...) abrem o app na tela certa. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="condomix" />
+                <data android:scheme="condlar" />
             </intent-filter>
         </activity>
 

@@ -14,7 +14,7 @@ const MORADORA = tokenDeTeste({ sub: 'a', email: 'ana@teste.com', condominio: 'c
 const GRUPOS = [
   { grupo: 'COBRANCAS', rotulo: 'Cobranças', exemplos: 'boleto disponível', email: true, push: true },
   { grupo: 'RESERVAS', rotulo: 'Reservas', exemplos: 'reserva confirmada', email: true, push: true },
-  { grupo: 'ASSINATURA', rotulo: 'Assinatura do Condomix', exemplos: 'fatura', email: true, push: true },
+  { grupo: 'ASSINATURA', rotulo: 'Assinatura do Condlar', exemplos: 'fatura', email: true, push: true },
   { grupo: 'DOCUMENTOS', rotulo: 'Documentos', exemplos: 'documento novo', email: true, push: true },
 ]
 
@@ -66,7 +66,7 @@ describe('notificações', () => {
     })
     montar(<PreferenciasDeNotificacao />)
     const emailDasCobrancas = await screen.findByRole('checkbox', { name: 'Cobranças por e-mail' })
-    expect(screen.queryByText('Assinatura do Condomix')).not.toBeInTheDocument()
+    expect(screen.queryByText('Assinatura do Condlar')).not.toBeInTheDocument()
 
     await userEvent.click(emailDasCobrancas)
     const put = pedidos.find((p) => p.metodo === 'PUT')

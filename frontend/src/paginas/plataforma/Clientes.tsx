@@ -14,7 +14,7 @@ import { COR_DO_STATUS, usePlanosBase } from './comum'
 type Periodicidade = PedidoClienteNovo['periodicidade']
 
 
-/** Painel do Condomix: os condomínios clientes, a assinatura de cada um e o cadastro de cliente novo. */
+/** Painel do Condlar: os condomínios clientes, a assinatura de cada um e o cadastro de cliente novo. */
 export function Clientes() {
   const navegar = useNavigate()
   const [novo, setNovo] = useState(false)
@@ -91,7 +91,7 @@ function CadastroDeCliente({ aoTerminar }: { aoTerminar: () => void }) {
         </p>
         {criado.conviteDoSindico?.link
           ? <LinkDeConvite link={criado.conviteDoSindico.link} email={criado.conviteDoSindico.email} enviadoPorEmail={criado.conviteDoSindico.enviadoPorEmail} />
-          : <p className="text-sm text-slate-600">O síndico já tinha login no Condomix: entra com a senha dele.</p>}
+          : <p className="text-sm text-slate-600">O síndico já tinha login no Condlar: entra com a senha dele.</p>}
         <Botao variante="secundario" className="mt-3 w-full md:w-auto" onClick={aoTerminar}>Fechar</Botao>
       </Cartao>
     )

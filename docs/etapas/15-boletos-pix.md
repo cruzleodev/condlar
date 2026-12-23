@@ -33,7 +33,7 @@ conferir extrato e dar baixa à mão.
 ### Baixa automática
 1. O Asaas avisa (webhook) em `POST /api/avisos/asaas/{condominio}`, com o token do condomínio no cabeçalho
    `asaas-access-token`.
-2. O Condomix **não confia no corpo do aviso**: consulta o pagamento na API do Asaas e só então dá baixa, com o
+2. O Condlar **não confia no corpo do aviso**: consulta o pagamento na API do Asaas e só então dá baixa, com o
    valor pago (com multa e juros, se atrasou) e a forma (Pix ou boleto).
 3. O caixa recebe o valor na conta **"Recebimentos online (boleto e Pix)"** (tipo gateway, criada sozinha), e a tarifa
    entra como despesa. Estornar o pagamento tira as duas coisas.
@@ -65,8 +65,8 @@ não pagar duas vezes. Estornando, "Emitir os boletos que faltam" gera um novo b
 ## Configuração de produção
 | Variável | Para quê |
 |---|---|
-| `CONDOMIX_COFRE_CHAVE` | 32 bytes em Base64 que cifram as chaves de API. Gere com `openssl rand -base64 32` e **não perca**: sem ela, as chaves gravadas não podem ser lidas |
-| `CONDOMIX_ENDERECO_PUBLICO` | Endereço público da API (ex.: `https://api.condomix.com.br`), usado na URL do webhook |
+| `CONDLAR_COFRE_CHAVE` | 32 bytes em Base64 que cifram as chaves de API. Gere com `openssl rand -base64 32` e **não perca**: sem ela, as chaves gravadas não podem ser lidas |
+| `CONDLAR_ENDERECO_PUBLICO` | Endereço público da API (ex.: `https://api.condlar.com.br`), usado na URL do webhook |
 
 ## Como verificar
 
@@ -93,4 +93,4 @@ cd frontend && npm test      # frontend: 25 testes
 - **Mais de um servidor:** o processador de boletos supõe uma instância só. Para várias, use uma trava no banco
   (`FOR UPDATE SKIP LOCKED`).
 - **Avisos ao morador** (boleto disponível, pagamento confirmado) por e-mail e push: etapa de notificações.
-- **Cobrança da assinatura do Condomix pelo gateway:** etapa 16.
+- **Cobrança da assinatura do Condlar pelo gateway:** etapa 16.

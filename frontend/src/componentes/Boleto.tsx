@@ -102,7 +102,7 @@ export function BarraDoGateway({ gerencia }: { gerencia: boolean }) {
   })
   if (!gateway.data) return null
   if (!gateway.data.ligado) {
-    return <Aviso>O boleto e o Pix ainda não estão ligados para este condomínio. Fale com o suporte do Condomix.</Aviso>
+    return <Aviso>O boleto e o Pix ainda não estão ligados para este condomínio. Fale com o suporte do Condlar.</Aviso>
   }
   return (
     <div className="flex flex-col gap-2 rounded-xl bg-white p-3 text-sm ring-1 ring-slate-200 md:flex-row md:items-center md:justify-between">

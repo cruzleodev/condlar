@@ -32,7 +32,7 @@ erDiagram
 
 | Tabela | Para que serve | Observações |
 |---|---|---|
-| `plano` | Planos vendidos pelo Condomix | Global (sem `tenant_id`). `tipo`: `BASE` ou `ADICIONAL` |
+| `plano` | Planos vendidos pelo Condlar | Global (sem `tenant_id`). `tipo`: `BASE` ou `ADICIONAL` |
 | `plano_modulo` | Módulos que cada plano libera | `DOCUMENTOS`, `FINANCEIRO`, `RESERVAS`, `WHATSAPP` |
 | `condominio` | O cliente (tenant) | `tipo`: residencial vertical (prédios), horizontal (casas), comercial ou misto |
 | `assinatura` | Plano contratado por um condomínio | `periodicidade`: mensal, semestral, anual. `status`: teste, ativa, suspensa, cancelada |

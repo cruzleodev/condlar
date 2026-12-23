@@ -24,7 +24,7 @@ export function LayoutDoApp() {
     <div className="min-h-dvh md:flex">
       <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col md:bg-marca-800 md:text-white">
         <div className="px-5 py-5">
-          <p className="flex items-center gap-2 text-lg font-bold"><img src="/icone.svg" alt="" className="h-8 w-8 rounded-lg" /> Condomix</p>
+          <p className="flex items-center gap-2 text-lg font-bold"><img src="/icone.svg" alt="" className="h-8 w-8 rounded-lg" /> Condlar</p>
           <div className="mt-3 flex items-center justify-between gap-2">
             <p className="truncate text-sm font-medium text-marca-100" title={condominio?.nome}>{condominio?.nome}</p>
             {comSino && <Sino claro />}
@@ -58,7 +58,7 @@ export function LayoutDoApp() {
           )}
           <header className={`flex items-center justify-between gap-2 bg-marca-700 px-4 pb-3 text-white shadow md:hidden ${suporte ? 'pt-3' : 'pt-[max(0.75rem,var(--area-segura-topo))]'}`}>
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-wide text-marca-100">Condomix</p>
+              <p className="text-xs uppercase tracking-wide text-marca-100">Condlar</p>
               <p className="truncate font-semibold">{condominio?.nome ?? 'Condomínio'}</p>
             </div>
             {comSino && <Sino claro />}

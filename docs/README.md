@@ -1,4 +1,4 @@
-# Documentação do Condomix
+# Documentação do Condlar
 
 Sistema web de gestão de condomínios (residenciais e comerciais), vendido como SaaS por assinatura.
 Usado principalmente pelo celular (PWA) e, depois, como app nas lojas.
@@ -24,7 +24,7 @@ Cada etapa é feita numa branch `feature/*` e documentada aqui ao terminar.
 | 13 | [Frontend parte 4: painel do administrador da plataforma (clientes, planos, assinaturas e modo suporte)](etapas/13-frontend-plataforma.md) | `feature/frontend-plataforma` | Concluída |
 | 14 | [Administrador: convite e troca de síndico, bloqueio de login, fim do suporte e histórico da assinatura](etapas/14-admin-suporte-acessos.md) | `feature/admin-suporte-acessos` | Concluída |
 | 15 | [Boletos e Pix pelo gateway (Asaas), 2ª via e baixa automática](etapas/15-boletos-pix.md) | `feature/boletos-pix` | Concluída |
-| 16 | [Cobrança da assinatura do Condomix: teste grátis, faturas com boleto e Pix, suspensão por atraso](etapas/16-assinatura-pelo-gateway.md) | `feature/assinatura-gateway` | Concluída |
+| 16 | [Cobrança da assinatura do Condlar: teste grátis, faturas com boleto e Pix, suspensão por atraso](etapas/16-assinatura-pelo-gateway.md) | `feature/assinatura-gateway` | Concluída |
 | 17 | [Reservas: espaços, agenda, regras e aluguel](etapas/17-reservas.md) | `feature/reservas` | Concluída |
 | 18 | [Notificações: no app, por e-mail e push](etapas/18-notificacoes.md) | `feature/notificacoes` | Concluída |
 | 19 | [App nativo (iPhone e Android), sem publicar ainda](etapas/19-app-nativo.md) | `feature/app-nativo` | Concluída |
@@ -39,7 +39,7 @@ Futuro, sem data: assembleias online (convocação, pauta, votação e ata).
 
 ## Testar pelo celular
 
-[Teste completo local](teste-completo-local.md): o Condomix rodando no Mac com endereço https público, para testar no
+[Teste completo local](teste-completo-local.md): o Condlar rodando no Mac com endereço https público, para testar no
 iPhone (com push), e-mails de verdade, boleto no sandbox do Asaas e WhatsApp, de qualquer rede.
 
 ## Decisões de negócio
@@ -64,7 +64,7 @@ iPhone (com push), e-mails de verdade, boleto no sandbox do Asaas e WhatsApp, de
 | Mensageria | Por ora, os eventos entre módulos ficam guardados no próprio Postgres (Spring Modulith) e são reprocessados se falharem. O RabbitMQ entra quando houver mais de um servidor ou volume alto (troca de configuração) |
 | WhatsApp | API oficial da Meta (Cloud API) |
 | Pagamentos | Asaas: cada condomínio tem a própria conta, e o administrador cola a chave de API dela no painel (guardada cifrada). O dinheiro do morador cai direto na conta do condomínio. Boleto com Pix emitido na geração da taxa; baixa automática pelo aviso (webhook), conferida na API do Asaas |
-| Assinatura do Condomix | Cobrada por boleto e Pix na conta Asaas do próprio Condomix (chave no painel, cifrada). Cliente novo tem 30 dias de teste grátis; cada fatura sai 10 dias antes do período e vence no início dele; com 15 dias de atraso o acesso é suspenso (a gestão ainda entra, só para pagar) e volta sozinho ao pagar. Troca de plano vale na próxima fatura |
+| Assinatura do Condlar | Cobrada por boleto e Pix na conta Asaas do próprio Condlar (chave no painel, cifrada). Cliente novo tem 30 dias de teste grátis; cada fatura sai 10 dias antes do período e vence no início dele; com 15 dias de atraso o acesso é suspenso (a gestão ainda entra, só para pagar) e volta sozinho ao pagar. Troca de plano vale na próxima fatura |
 | Planos | Essencial (Documentos + Financeiro), Completo (+ Reservas) e WhatsApp como adicional |
 | Git | `desenvolvimento` → `homologacao` → `producao`, sempre por pull request; uma branch `feature/*` e um commit por etapa |
 
@@ -73,13 +73,13 @@ iPhone (com push), e-mails de verdade, boleto no sandbox do Asaas e WhatsApp, de
 | Módulo | Responsabilidade |
 |---|---|
 | `compartilhado` | Peças comuns a todos os módulos (condomínio da requisição atual, erros, paginação, relógio) |
-| `administracao` | Painel do dono do Condomix: clientes, planos, assinaturas e suporte (`/api/plataforma/**`) |
-| `plataforma` | Condomínios (tenants), planos e assinaturas do Condomix |
+| `administracao` | Painel do dono do Condlar: clientes, planos, assinaturas e suporte (`/api/plataforma/**`) |
+| `plataforma` | Condomínios (tenants), planos e assinaturas do Condlar |
 | `acesso` | Unidades, pessoas, usuários e perfis de acesso |
 | `documentos` | Convenção, regimento, leis e atas |
 | `financeiro` | Cobranças, boletos/Pix, histórico e balancete |
 | `pagamentos` | A ligação com os gateways (Asaas e o simulado), usada pelo financeiro e pelo faturamento |
-| `faturamento` | A assinatura que cada condomínio paga ao Condomix: faturas, baixa e suspensão por atraso |
+| `faturamento` | A assinatura que cada condomínio paga ao Condlar: faturas, baixa e suspensão por atraso |
 | `reservas` | Espaços comuns, agenda e aluguel |
 | `comunicacao` | Notificações no app (o sino), por e-mail e push; depois WhatsApp e bot |
 

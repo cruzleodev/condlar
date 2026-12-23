@@ -25,7 +25,7 @@ done
 while IFS= read -r linha || [ -n "$linha" ]; do
 	case "$linha" in ''|'#'*) ;; *) export "$linha" ;; esac
 done < "$ARQUIVO"
-[ -n "${CONDOMIX_ENDERECO_DO_APP:-}" ] || falhar "Preencha CONDOMIX_ENDERECO_DO_APP no teste-local.env."
+[ -n "${CONDLAR_ENDERECO_DO_APP:-}" ] || falhar "Preencha CONDLAR_ENDERECO_DO_APP no teste-local.env."
 
 mkdir -p "$LOGS"
 filhos=() # compatível com o bash 3.2 do macOS
@@ -84,8 +84,8 @@ fi
 
 cat <<FIM
 
-✅ Tudo no ar: $CONDOMIX_ENDERECO_DO_APP
-   WhatsApp: ${CONDOMIX_WHATSAPP_PROVEDOR:-desligado}   E-mail: ${SPRING_MAIL_HOST:-Mailpit (localhost:8025)}
+✅ Tudo no ar: $CONDLAR_ENDERECO_DO_APP
+   WhatsApp: ${CONDLAR_WHATSAPP_PROVEDOR:-desligado}   E-mail: ${SPRING_MAIL_HOST:-Mailpit (localhost:8025)}
 $aviso_do_funnel
 
    Deixe esta janela aberta e o Mac com a tampa aberta. Control + C para tirar tudo do ar.

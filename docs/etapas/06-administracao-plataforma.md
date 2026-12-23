@@ -5,7 +5,7 @@
 
 ## Objetivo
 
-Dar ao dono do Condomix um papel próprio para gerenciar o negócio pela aplicação, e não direto no
+Dar ao dono do Condlar um papel próprio para gerenciar o negócio pela aplicação, e não direto no
 banco: cadastrar clientes, definir preços, controlar assinaturas, suspender quem não pagou e dar
 suporte com acesso auditado.
 
@@ -20,8 +20,8 @@ suporte com acesso auditado.
 
 | Ambiente | Como definir |
 |---|---|
-| Desenvolvimento | Já configurado: `admin@condomix.dev` / `condomix123` |
-| Produção | Variáveis `CONDOMIX_ADMIN_EMAIL` e `CONDOMIX_ADMIN_SENHA` (mínimo 10 caracteres) |
+| Desenvolvimento | Já configurado: `admin@condlar.dev` / `condlar123` |
+| Produção | Variáveis `CONDLAR_ADMIN_EMAIL` e `CONDLAR_ADMIN_SENHA` (mínimo 10 caracteres) |
 
 ### Origem de cada papel
 O enum `Perfil` passou a dizer de onde vem cada papel:
@@ -119,12 +119,12 @@ Resultado esperado: 48 testes passando. Os 7 do `AdministracaoTests` cobrem:
 - modo suporte só de leitura e registrado.
 
 Verificado também na aplicação real:
-- **no seu banco:** a migração V4 e a criação de `admin@condomix.dev`;
+- **no seu banco:** a migração V4 e a criação de `admin@condlar.dev`;
 - **num banco temporário:** cliente novo → convite aceito → síndica entra → suporte lê, mas não grava.
 
 ### No Swagger
 
-1. Entre com `admin@condomix.dev` / `condomix123` e autorize com o token. Não é preciso escolher condomínio.
+1. Entre com `admin@condlar.dev` / `condlar123` e autorize com o token. Não é preciso escolher condomínio.
 2. **Plataforma: condomínios → `GET /api/plataforma/condominios`** mostra os clientes.
 3. **`POST /api/plataforma/condominios`** cadastra um cliente novo. Na resposta, em `conviteDoSindico.link`, copie o que vem depois de `codigo=`.
 4. **Convites → `POST /api/convites/aceite`**: use `{"codigo": "...", "senha": "uma-senha-qualquer"}`.

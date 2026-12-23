@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Condomix</string>
-    <string name="title_activity_main">Condomix</string>
-    <string name="package_name">br.com.condomix.app</string>
-    <string name="custom_url_scheme">br.com.condomix.app</string>
+    <string name="app_name">Condlar</string>
+    <string name="title_activity_main">Condlar</string>
+    <string name="package_name">br.com.condlar.app</string>
+    <string name="custom_url_scheme">br.com.condlar.app</string>
 </resources>

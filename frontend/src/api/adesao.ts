@@ -3,7 +3,7 @@ import { api, dados } from './cliente'
 
 /**
  * Até onde as datas podem voltar, usado como mínimo nos calendários:
- * - `data`: o dia em que o condomínio aderiu ao Condomix (posse de mandatos);
+ * - `data`: o dia em que o condomínio aderiu ao Condlar (posse de mandatos);
  * - `inicioDoHistorico`: o caixa aceita até 12 meses antes da adesão, a partir do dia 1º.
  * Não muda, então fica em cache enquanto o app estiver aberto.
  */

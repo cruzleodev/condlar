@@ -10,7 +10,7 @@ const ATALHOS = ['Oi', '1', '2', '3', '4', 'SAIR', 'VOLTAR']
 
 /**
  * Tela de testes do WhatsApp simulado (só aparece com o WhatsApp em modo simulado, no desenvolvimento): escreva como
- * se fosse o celular de um morador e veja a resposta do Condomix e os avisos que chegaram para ele. Nada sai de verdade.
+ * se fosse o celular de um morador e veja a resposta do Condlar e os avisos que chegaram para ele. Nada sai de verdade.
  */
 export function WhatsAppSimulado() {
   const cache = useQueryClient()
@@ -50,7 +50,7 @@ export function WhatsAppSimulado() {
     <Cartao titulo="WhatsApp simulado (testes)">
       <p className="mb-3 text-sm text-slate-600">
         Nada sai de verdade. Escreva como se fosse o celular de um morador (o mesmo do cadastro dele) e veja a resposta do
-        Condomix e os avisos que chegaram para ele.
+        Condlar e os avisos que chegaram para ele.
       </p>
       <div className="grid gap-3 md:grid-cols-[18rem_1fr]">
         <div className="space-y-2">
@@ -97,10 +97,10 @@ export function WhatsAppSimulado() {
 }
 
 function Balao({ mensagem: m }: { mensagem: MensagemSimulada }) {
-  const doCondomix = !!m.doCondomix
+  const doCondlar = !!m.doCondlar
   return (
-    <li className={`flex ${doCondomix ? 'justify-start' : 'justify-end'}`}>
-      <div className={`max-w-[85%] rounded-xl px-3 py-2 text-sm shadow-sm ${doCondomix ? 'bg-white text-slate-800' : 'bg-[#d9fdd3] text-slate-900'}`}>
+    <li className={`flex ${doCondlar ? 'justify-start' : 'justify-end'}`}>
+      <div className={`max-w-[85%] rounded-xl px-3 py-2 text-sm shadow-sm ${doCondlar ? 'bg-white text-slate-800' : 'bg-[#d9fdd3] text-slate-900'}`}>
         {m.tipo === 'AVISO' && <p className="mb-1 text-xs font-semibold uppercase text-marca-700">Aviso</p>}
         {m.tipo === 'DOCUMENTO' && <p className="mb-1 text-xs font-semibold uppercase text-marca-700">Arquivo</p>}
         <p className="whitespace-pre-wrap break-words">{m.texto}</p>

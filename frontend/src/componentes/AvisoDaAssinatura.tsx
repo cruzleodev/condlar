@@ -6,7 +6,7 @@ import { GESTAO } from '../sessao/papeis'
 import { data } from '../util/formato'
 
 /**
- * Para a gestão, no alto de todas as telas: a fatura do Condomix venceu e o acesso vai ser suspenso se não pagar.
+ * Para a gestão, no alto de todas as telas: a fatura do Condlar venceu e o acesso vai ser suspenso se não pagar.
  * Some na própria tela da assinatura, onde o aviso já está.
  */
 export function AvisoDaAssinatura() {
@@ -24,7 +24,7 @@ export function AvisoDaAssinatura() {
   return (
     <div role="alert" className="mb-4 flex flex-col gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-900 ring-1 ring-red-200 md:flex-row md:items-center md:justify-between">
       <p>
-        A fatura do Condomix venceu em <strong>{data(atrasada.vencimento)}</strong>. Se não for paga, o acesso do condomínio
+        A fatura do Condlar venceu em <strong>{data(atrasada.vencimento)}</strong>. Se não for paga, o acesso do condomínio
         será suspenso em <strong>{data(atrasada.suspensaoEm)}</strong>.
       </p>
       <Link to="/gestao/assinatura" className="shrink-0 font-semibold underline">Pagar agora</Link>

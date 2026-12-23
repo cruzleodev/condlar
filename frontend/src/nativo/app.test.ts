@@ -7,9 +7,9 @@ describe('app nativo', () => {
   })
 
   it('transforma os links do app no caminho da tela', () => {
-    expect(caminhoDoLink('condomix://convite?codigo=abc')).toBe('/convite?codigo=abc')
-    expect(caminhoDoLink('condomix://debitos')).toBe('/debitos')
-    expect(caminhoDoLink('https://app.condomix.com.br/reservas')).toBe('/reservas')
+    expect(caminhoDoLink('condlar://convite?codigo=abc')).toBe('/convite?codigo=abc')
+    expect(caminhoDoLink('condlar://debitos')).toBe('/debitos')
+    expect(caminhoDoLink('https://app.condlar.com.br/reservas')).toBe('/reservas')
     expect(caminhoDoLink('mailto:ana@teste.com')).toBeNull()
     expect(caminhoDoLink('isso não é link')).toBeNull()
   })

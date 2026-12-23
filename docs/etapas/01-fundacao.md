@@ -27,8 +27,8 @@ sozinho em desenvolvimento, módulos criados e testes automatizados rodando.
 | Testes | `testcontainers` (PostgreSQL descartável), `spring-modulith-starter-test` |
 
 ### Banco local (`compose.yaml`)
-- PostgreSQL 18 (`postgres:18-alpine`), container `condomix-postgres`, porta 5432.
-- Banco, usuário e senha: `condomix`.
+- PostgreSQL 18 (`postgres:18-alpine`), container `condlar-postgres`, porta 5432.
+- Banco, usuário e senha: `condlar`.
 - Os dados ficam no volume `postgres-data` e sobrevivem entre execuções.
 - Com `lifecycle-management: start-only`, o Postgres continua rodando quando a aplicação para.
 
@@ -40,11 +40,11 @@ sozinho em desenvolvimento, módulos criados e testes automatizados rodando.
 - Actuator expõe só `health` e `info`.
 
 ### Módulos
-Um pacote por módulo em `br.com.condomix`, cada um com um `package-info.java` descrevendo sua responsabilidade:
+Um pacote por módulo em `br.com.condlar`, cada um com um `package-info.java` descrevendo sua responsabilidade:
 `plataforma`, `acesso`, `documentos`, `financeiro`, `reservas` e `comunicacao`.
 
 ### Testes
-- `CondomixApplicationTests`: sobe a aplicação inteira contra um PostgreSQL de teste (Testcontainers).
+- `CondlarApplicationTests`: sobe a aplicação inteira contra um PostgreSQL de teste (Testcontainers).
 - `ModularityTests`: verifica que nenhum módulo acessa as partes internas de outro e gera
   a documentação dos módulos em `target/spring-modulith-docs`.
 

@@ -1,6 +1,6 @@
 # Teste completo local (Mac + iPhone, de qualquer rede)
 
-O Condomix roda no seu Mac e fica acessível por um **endereço https público** (Tailscale Funnel), sem servidor e sem custo.
+O Condlar roda no seu Mac e fica acessível por um **endereço https público** (Tailscale Funnel), sem servidor e sem custo.
 Assim dá para testar tudo de verdade: o app no iPhone (com push), e-mails que chegam na caixa, boleto e Pix no sandbox do
 Asaas e o WhatsApp com o número de teste da Meta. O que é feito no celular aparece na hora no computador (mesma API e
 mesmo banco).
@@ -40,7 +40,7 @@ service worker do push) e o Funnel, e mantém o Mac acordado. Os logs ficam em `
 
 ## No iPhone
 
-1. Abra o endereço no **Safari** e entre (ex.: `morador@condomix.dev`).
+1. Abra o endereço no **Safari** e entre (ex.: `morador@condlar.dev`).
 2. **Compartilhar** → **Adicionar à Tela de Início** → **Adicionar**. Abra pelo ícone novo (tela cheia, como app).
 3. **Conta** → **Notificações** → **Ligar o push neste aparelho** → **Permitir**.
 4. Teste: no computador, como síndico **do mesmo condomínio**, publique um documento em **Documentos**. A notificação
@@ -53,7 +53,7 @@ service worker do push) e o Funnel, e mantém o Mac acordado. Os logs ficam em `
    e confirme o e-mail.
 3. SMTP: **seu nome** → **SMTP & API** → aba **SMTP**: copie o **Login** e gere uma **SMTP key**.
 4. No `teste-local.env`: `SPRING_MAIL_USERNAME` (login), `SPRING_MAIL_PASSWORD` (chave) e
-   `CONDOMIX_EMAIL_REMETENTE=Condomix <seu-email-confirmado>`.
+   `CONDLAR_EMAIL_REMETENTE=Condlar <seu-email-confirmado>`.
 5. Teste: **Gestão → Moradores** → ícone **Convidar para o app** numa pessoa, com o seu e-mail. Com Gmail, use um apelido
    (`voce+ana@gmail.com`): chega na sua caixa e conta como outro endereço.
 
@@ -63,13 +63,13 @@ service worker do push) e o Funnel, e mantém o Mac acordado. Os logs ficam em `
 2. Chave: **ícone do usuário** (canto superior direito) → **Integrações** → **Chaves de API** → gerar. Só pelo navegador
    do computador, e depois do cadastro da conta concluído.
 3. Para vir também o Pix: menu **Pix** → **Minhas chaves** → cadastrar uma chave **aleatória**.
-4. No Condomix, como `admin@condomix.dev`: **Clientes** → o condomínio → **Boleto e Pix** → **Trocar a chave** →
+4. No Condlar, como `admin@condlar.dev`: **Clientes** → o condomínio → **Boleto e Pix** → **Trocar a chave** →
    Gateway **Asaas**, Ambiente **Sandbox**, cole a chave → **Conferir e ligar**.
 5. O painel mostra **uma vez** o endereço e o token do webhook. No Asaas: **ícone do usuário** → **Integrações** →
    **Webhooks** → adicionar, com a URL, o token e os eventos de **cobranças**.
 6. Teste: o responsável pela unidade precisa de **CPF** (**Gestão → Moradores** → clique no nome). **Gestão → Cobranças** →
    **Cobrança avulsa** (mínimo R$ 5,00). No Asaas, abra a cobrança → **Confirmar recebimento em dinheiro**. Em segundos ela
-   aparece paga no Condomix, entra no **Caixa** e o morador recebe o aviso.
+   aparece paga no Condlar, entra no **Caixa** e o morador recebe o aviso.
 
 ## WhatsApp de verdade (número de teste da Meta)
 
@@ -81,22 +81,22 @@ O número de teste é grátis e conversa com até 5 celulares cadastrados.
 2. **WhatsApp** → **Configuração da API**: **Gerar token de acesso** (vale 24 horas), copie a **Identificação do número de
    telefone** e, em **Para**, cadastre o seu celular (confirma por código).
 3. **Configurações do app** → **Básico** → **Chave secreta do aplicativo**.
-4. No `teste-local.env`: `CONDOMIX_WHATSAPP_NUMERO_ID`, `CONDOMIX_WHATSAPP_TOKEN`, `CONDOMIX_WHATSAPP_SEGREDO_DO_APP`, um
-   texto aleatório em `CONDOMIX_WHATSAPP_TOKEN_DE_VERIFICACAO` e `CONDOMIX_WHATSAPP_PROVEDOR=meta`. Suba o script de novo.
+4. No `teste-local.env`: `CONDLAR_WHATSAPP_NUMERO_ID`, `CONDLAR_WHATSAPP_TOKEN`, `CONDLAR_WHATSAPP_SEGREDO_DO_APP`, um
+   texto aleatório em `CONDLAR_WHATSAPP_TOKEN_DE_VERIFICACAO` e `CONDLAR_WHATSAPP_PROVEDOR=meta`. Suba o script de novo.
 
 **Parte 2: webhook, celular e modelo**
 1. **WhatsApp** → **Configuração** → **Webhook** → **Editar**: URL `https://<seu endereço>/api/avisos/whatsapp` e o token de
    verificação do arquivo → **Verificar e salvar** (a API precisa estar no ar). Em **Campos do webhook**, assine **messages**.
-2. No Condomix: o condomínio precisa do adicional **WhatsApp** (admin → **Clientes** → o condomínio → **Adicionais**) e a
+2. No Condlar: o condomínio precisa do adicional **WhatsApp** (admin → **Clientes** → o condomínio → **Adicionais**) e a
    pessoa precisa do **seu celular** no cadastro (**Gestão → Moradores** → clique no nome).
 3. Atendimento: mande "oi" do seu WhatsApp para o número de teste. O bot responde com o menu.
-4. Avisos: crie o modelo `aviso_condomix` (texto em [etapa 20](etapas/20-whatsapp.md)) e espere a aprovação da Meta.
+4. Avisos: crie o modelo `aviso_condlar` (texto em [etapa 20](etapas/20-whatsapp.md)) e espere a aprovação da Meta.
    Sem ele, o atendimento funciona, mas os avisos pelo WhatsApp não saem.
 
 ## Cuidados
 
 - **O endereço é público:** qualquer um com o link vê a tela de login, e as contas de exemplo usam a senha
-  `condomix123`. Passe o link só a quem vai testar e derrube (Control + C) quando não estiver testando.
+  `condlar123`. Passe o link só a quem vai testar e derrube (Control + C) quando não estiver testando.
 - **E-mails e WhatsApp saem de verdade:** cadastre só pessoas que sabem que estão testando.
 - **Segredos** só no `teste-local.env`: nunca no chat, no git ou em print.
 

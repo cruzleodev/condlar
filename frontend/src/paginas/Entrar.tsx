@@ -32,7 +32,7 @@ export function Entrar() {
       <div className="mx-auto w-full max-w-sm">
         <div className="mb-8 text-center text-white">
           <img src="/icone.svg" alt="" className="mx-auto mb-3 h-16 w-16 rounded-2xl" />
-          <h1 className="text-2xl font-bold">Condomix</h1>
+          <h1 className="text-2xl font-bold">Condlar</h1>
           <p className="text-marca-100">Seu condomínio na palma da mão</p>
         </div>
         <form onSubmit={enviar} className="space-y-4 rounded-2xl bg-white p-6 shadow-lg">

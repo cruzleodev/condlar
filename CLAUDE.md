@@ -1,4 +1,4 @@
-# Condomix — instruções para o Claude
+# Condlar — instruções para o Claude
 
 Sistema web de gestão de condomínios, vendido como SaaS. Backend em Java 25, Spring Boot 4.1,
 Spring Modulith, PostgreSQL 18 e Flyway. Frontend em React + TypeScript (PWA), na pasta `frontend/` deste
@@ -25,7 +25,7 @@ cd frontend && npm run api:tipos  # gera os tipos TypeScript a partir do OpenAPI
 
 - Swagger: http://localhost:8080/swagger-ui/index.html
 - E-mails de desenvolvimento (Mailpit, sobe com o compose): http://localhost:8025
-- Logins de dev: `sindico@condomix.dev` e `morador@condomix.dev`, senha `condomix123`.
+- Logins de dev: `sindico@condlar.dev` e `morador@condlar.dev`, senha `condlar123`.
 
 ---
 
@@ -103,9 +103,9 @@ O código de negócio depende de **abstrações do próprio módulo**. A infraes
 
 `compartilhado`, `plataforma`, `acesso`, `administracao`, `documentos`, `financeiro`, `pagamentos`, `faturamento`, `reservas`, `comunicacao`.
 
-- `administracao` fica acima de `plataforma` e `acesso` (painel do dono do Condomix, `/api/plataforma/**`).
+- `administracao` fica acima de `plataforma` e `acesso` (painel do dono do Condlar, `/api/plataforma/**`).
 - `pagamentos` é a ligação com os gateways (`GatewayDePagamento`, Asaas, simulado). O `financeiro` (moradores pagam ao
-  condomínio) e o `faturamento` (condomínio paga a assinatura ao Condomix) usam a mesma interface, cada um com a própria conta.
+  condomínio) e o `faturamento` (condomínio paga a assinatura ao Condlar) usam a mesma interface, cada um com a própria conta.
 
 - Só as classes públicas do **pacote raiz** de um módulo podem ser usadas por outro.
   O que for interno vai em subpacotes. O teste `ModularityTests` falha se essa regra for quebrada.

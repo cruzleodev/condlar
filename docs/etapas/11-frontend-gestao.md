@@ -49,7 +49,7 @@ Enquanto não houver envio por e-mail (etapa de notificações), o síndico repa
 - **Cache:** a lista de unidades da tela Unidades (que inclui as desativadas) usava a mesma chave de cache das
   listas de escolha dos formulários. Um formulário poderia oferecer uma unidade desativada. Agora são chaves separadas.
 - **Backend:** os avisos de mandato mostravam a data como `2027-01-19`. Agora mostram `19/01/2027`.
-- O `package-lock.json` passou a ter o nome certo do projeto (`condomix-frontend`).
+- O `package-lock.json` passou a ter o nome certo do projeto (`condlar-frontend`).
 
 ## Como verificar
 
@@ -70,7 +70,7 @@ Num **banco temporário**, com os dados de exemplo criados do zero (o seu banco 
    "a vencer", com o aviso. Nenhum erro no console.
 
 ### Para você testar
-Com a API rodando, `cd frontend && npm run dev`, abra http://localhost:5173 e entre como `sindico@condomix.dev`.
+Com a API rodando, `cd frontend && npm run dev`, abra http://localhost:5173 e entre como `sindico@condlar.dev`.
 Para ver o modo celular no Chrome: ⌥⌘I e depois ⇧⌘M.
 
 ## Pendências

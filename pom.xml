@@ -10,10 +10,10 @@
 	</parent>
 
 	<groupId>br.com</groupId>
-	<artifactId>condomix</artifactId>
+	<artifactId>condlar</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>jar</packaging>
-	<name>condomix</name>
+	<name>condlar</name>
 	<description>Sistema de gestão de condomínios (SaaS)</description>
 
 	<properties>

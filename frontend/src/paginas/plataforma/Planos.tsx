@@ -7,7 +7,7 @@ import type { PlanoNoCatalogo } from '../../api/tipos'
 import { Botao, Cartao, Carregando, Etiqueta, MensagemDeErro, TituloDaPagina } from '../../componentes/ui'
 import { lerReais, moeda, ROTULOS } from '../../util/formato'
 
-/** Catálogo de planos do Condomix: os módulos de cada plano e os preços por periodicidade. */
+/** Catálogo de planos do Condlar: os módulos de cada plano e os preços por periodicidade. */
 export function Planos() {
   const planos = useQuery({ queryKey: ['plataforma', 'planos'], queryFn: async () => dados(await api.GET('/api/plataforma/planos')) })
   return (

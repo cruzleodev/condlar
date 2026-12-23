@@ -11,14 +11,14 @@ export function Privacidade() {
     <div className="min-h-dvh bg-slate-50 px-4 pb-10 pt-[max(1.5rem,var(--area-segura-topo))]">
       <article className="mx-auto max-w-2xl space-y-4 rounded-2xl bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-sm ring-1 ring-slate-200">
         <Link to={logado ? '/conta' : '/entrar'} className="text-marca-700 underline">← Voltar</Link>
-        <h1 className="text-xl font-bold text-slate-900">Política de privacidade do Condomix</h1>
+        <h1 className="text-xl font-bold text-slate-900">Política de privacidade do Condlar</h1>
         <p className="text-xs text-slate-500">Versão de 22/11/2026.</p>
 
         <Secao titulo="Quem somos e quem cuida dos seus dados">
-          O Condomix é um sistema de gestão de condomínios. Os dados do seu cadastro no condomínio (nome, documento,
+          O Condlar é um sistema de gestão de condomínios. Os dados do seu cadastro no condomínio (nome, documento,
           unidade, cobranças, reservas) pertencem ao <strong>condomínio</strong>, que decide como usá-los (é o controlador,
-          pela LGPD). O Condomix guarda e processa esses dados em nome do condomínio (é o operador). Os dados do seu login
-          (e-mail e senha) e das suas notificações são tratados pelo Condomix.
+          pela LGPD). O Condlar guarda e processa esses dados em nome do condomínio (é o operador). Os dados do seu login
+          (e-mail e senha) e das suas notificações são tratados pelo Condlar.
         </Secao>
 
         <Secao titulo="Quais dados usamos">
@@ -45,7 +45,7 @@ export function Privacidade() {
         </Secao>
 
         <Secao titulo="Por quanto tempo">
-          Enquanto o condomínio usar o Condomix e pelo prazo que a lei exigir (por exemplo, registros financeiros). Se você
+          Enquanto o condomínio usar o Condlar e pelo prazo que a lei exigir (por exemplo, registros financeiros). Se você
           excluir a sua conta, o login, as notificações e os aparelhos do push são apagados na hora; o cadastro no condomínio
           e o histórico financeiro ficam com o condomínio, que é o responsável por eles.
         </Secao>
@@ -53,7 +53,7 @@ export function Privacidade() {
         <Secao titulo="Seus direitos">
           Você pode pedir acesso, correção, portabilidade e exclusão dos seus dados. A conta pode ser excluída pelo próprio
           app, em <strong>Conta → Excluir minha conta</strong>. Para os dados do cadastro no condomínio, fale com a gestão do
-          seu condomínio. Para qualquer dúvida, escreva para <strong>privacidade@condomix.com.br</strong>.
+          seu condomínio. Para qualquer dúvida, escreva para <strong>privacidade@condlar.com.br</strong>.
         </Secao>
 
         <Secao titulo="Segurança">

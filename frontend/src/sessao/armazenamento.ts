@@ -4,7 +4,7 @@ import type { CondominioDisponivel } from '../api/tipos'
  * Onde a sessão fica guardada no aparelho (localStorage, para o app continuar logado ao reabrir).
  * Todo acesso é protegido: em navegação anônima ou com armazenamento bloqueado, o app funciona sem guardar.
  */
-const CHAVE = 'condomix.sessao'
+const CHAVE = 'condlar.sessao'
 
 export interface SessaoGuardada {
   token: string

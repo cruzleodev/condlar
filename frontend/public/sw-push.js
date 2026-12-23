@@ -1,12 +1,12 @@
-/* Push do Condomix: carregado pelo service worker do PWA (vite.config.ts → workbox.importScripts). */
+/* Push do Condlar: carregado pelo service worker do PWA (vite.config.ts → workbox.importScripts). */
 self.addEventListener('push', (evento) => {
   let dados = {}
   try {
     dados = evento.data ? evento.data.json() : {}
   } catch {
-    dados = { titulo: 'Condomix', texto: evento.data ? evento.data.text() : '' }
+    dados = { titulo: 'Condlar', texto: evento.data ? evento.data.text() : '' }
   }
-  evento.waitUntil(self.registration.showNotification(dados.titulo || 'Condomix', {
+  evento.waitUntil(self.registration.showNotification(dados.titulo || 'Condlar', {
     body: dados.texto || '',
     icon: '/icone-192.png',
     badge: '/icone-192.png',

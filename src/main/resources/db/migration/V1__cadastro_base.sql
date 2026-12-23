@@ -1,5 +1,5 @@
 -- =====================================================================
--- V1 - Cadastro base do Condomix
+-- V1 - Cadastro base do Condlar
 --
 -- Convenções:
 --   * Chaves primárias UUID v7 (ordenadas no tempo). A aplicação gera o id;
@@ -15,7 +15,7 @@
 -- Módulo plataforma: planos, condomínios (tenants) e assinaturas
 -- ---------------------------------------------------------------------
 
--- Planos vendidos pelo Condomix. Tabela global (não pertence a um condomínio).
+-- Planos vendidos pelo Condlar. Tabela global (não pertence a um condomínio).
 CREATE TABLE plano (
     id          uuid         PRIMARY KEY DEFAULT uuidv7(),
     codigo      varchar(30)  NOT NULL UNIQUE,
@@ -33,7 +33,7 @@ CREATE TABLE plano_modulo (
     PRIMARY KEY (plano_id, modulo)
 );
 
--- O condomínio é o tenant: cada cliente do Condomix.
+-- O condomínio é o tenant: cada cliente do Condlar.
 CREATE TABLE condominio (
     id             uuid          PRIMARY KEY DEFAULT uuidv7(),
     nome           varchar(150)  NOT NULL,

@@ -111,11 +111,11 @@ Resultado esperado: 31 testes passando, entre eles:
 
 ### No Swagger
 
-1. Entre como `sindico@condomix.dev`, escolha o **Residencial Exemplo** e autorize com o token novo
+1. Entre como `sindico@condlar.dev`, escolha o **Residencial Exemplo** e autorize com o token novo
    (veja a etapa 3).
 2. Em **Documentos → `POST /api/documentos`**, clique em **Try it out**. Preencha `titulo` e
    `categoria`, clique em **Escolher arquivo** no campo `arquivo` e selecione um PDF. Depois clique em **Execute**.
-3. Entre como `morador@condomix.dev` e autorize com o token dele.
+3. Entre como `morador@condlar.dev` e autorize com o token dele.
    - Em **`GET /api/documentos`**, preencha o campo `busca` (ex.: `convencao`) e execute.
    - Em **`GET /api/documentos/{id}/arquivo`**, use o `id` da listagem e clique em **Download file**
      para baixar o arquivo.

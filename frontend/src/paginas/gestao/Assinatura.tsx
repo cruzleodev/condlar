@@ -13,7 +13,7 @@ import { data, moeda, periodoDaFatura, ROTULOS } from '../../util/formato'
 const POR = { MENSAL: 'por mês', SEMESTRAL: 'por semestre', ANUAL: 'por ano' } as const
 
 /**
- * A assinatura do Condomix, para o síndico e a administradora: o plano e as faturas, com Pix e boleto.
+ * A assinatura do Condlar, para o síndico e a administradora: o plano e as faturas, com Pix e boleto.
  * Com o condomínio suspenso por falta de pagamento, é a única tela que abre; pago, o acesso volta sozinho.
  */
 export function Assinatura() {
@@ -34,7 +34,7 @@ export function Assinatura() {
 
   return (
     <div>
-      <TituloDaPagina subtitulo="O plano do condomínio no Condomix e as faturas.">Assinatura do Condomix</TituloDaPagina>
+      <TituloDaPagina subtitulo="O plano do condomínio no Condlar e as faturas.">Assinatura do Condlar</TituloDaPagina>
       {assinatura.isPending ? <Carregando /> : assinatura.isError ? <MensagemDeErro erro={assinatura.error} /> : (
         <Conteudo a={assinatura.data} />
       )}
@@ -53,7 +53,7 @@ function Conteudo({ a }: { a: AssinaturaDoCondominio }) {
     <div className="space-y-6">
       {a.suspensaPorFaltaDePagamento && (
         <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-900 ring-1 ring-red-200">
-          <p className="font-semibold">O acesso ao Condomix está suspenso por falta de pagamento.</p>
+          <p className="font-semibold">O acesso ao Condlar está suspenso por falta de pagamento.</p>
           <p className="mt-1">
             Moradores e gestão não conseguem entrar até a fatura em atraso ser paga. Pague abaixo, com Pix ou boleto:
             assim que o pagamento for confirmado, o acesso volta sozinho para todos.
@@ -137,7 +137,7 @@ function SituacaoDaFatura({ fatura: f }: { fatura: FaturaDaAssinatura }) {
     <span>
       {etiqueta}
       {f.situacao === 'A_EMITIR' && <span className="mt-1 block text-xs text-slate-500">O boleto está sendo gerado. Volte em instantes.</span>}
-      {f.situacao === 'FALHOU' && <span className="mt-1 block text-xs text-slate-500">Boleto ainda indisponível. Fale com o suporte do Condomix.</span>}
+      {f.situacao === 'FALHOU' && <span className="mt-1 block text-xs text-slate-500">Boleto ainda indisponível. Fale com o suporte do Condlar.</span>}
     </span>
   )
 }

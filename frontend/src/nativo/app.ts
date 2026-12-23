@@ -67,7 +67,7 @@ function emBase64(arquivo: Blob): Promise<string> {
 const TELAS_INICIAIS = ['/', '/entrar', '/plataforma', '/condominio']
 
 /**
- * Prepara o app nativo: barra de status, botão "voltar" do Android e os links condomix:// (abrem a tela certa).
+ * Prepara o app nativo: barra de status, botão "voltar" do Android e os links condlar:// (abrem a tela certa).
  * @param navegar navega dentro do app (o do React Router)
  */
 export function prepararAppNativo(navegar: (caminho: string) => void): () => void {
@@ -94,14 +94,14 @@ export function prepararAppNativo(navegar: (caminho: string) => void): () => voi
 }
 
 /**
- * "condomix://convite?codigo=x" ou "https://app.condomix.com.br/debitos" → "/convite?codigo=x", "/debitos".
+ * "condlar://convite?codigo=x" ou "https://app.condlar.com.br/debitos" → "/convite?codigo=x", "/debitos".
  * Vazio se não for um link do app.
  */
 export function caminhoDoLink(url: string): string | null {
   try {
     const u = new URL(url)
-    if (u.protocol === 'condomix:') {
-      // Em condomix://convite, "convite" vem como host.
+    if (u.protocol === 'condlar:') {
+      // Em condlar://convite, "convite" vem como host.
       return `/${u.host}${u.pathname === '/' ? '' : u.pathname}${u.search}`.replace(/\/+$/, '') || '/'
     }
     if (u.protocol === 'https:') return `${u.pathname}${u.search}`

@@ -40,7 +40,7 @@ export function GatewayDoCliente({ condominioId }: { condominioId: string }) {
         <div className="space-y-3 text-sm">
           <p className="text-slate-600">
             Falta um passo: na conta Asaas do condomínio, em <strong>Integrações → Webhooks</strong>, crie um webhook de
-            <strong> cobranças</strong> com o endereço e o token abaixo. É ele que avisa o Condomix quando o morador paga.
+            <strong> cobranças</strong> com o endereço e o token abaixo. É ele que avisa o Condlar quando o morador paga.
           </p>
           <TextoParaCopiar rotulo="Endereço do webhook" texto={aviso.url ?? ''} />
           <TextoParaCopiar rotulo="Token de autenticação" texto={aviso.token ?? ''} />
@@ -99,7 +99,7 @@ function Configuracao({ condominioId, disponiveis, aoTerminar, aoCancelar }: {
     <Cartao titulo="Ligar o boleto e o Pix">
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); salvar.mutate() }} className="space-y-3">
         <p className="text-sm text-slate-600">
-          Use a chave de API da conta Asaas <strong>do condomínio</strong> (em Integrações → Chaves de API). O Condomix confere a
+          Use a chave de API da conta Asaas <strong>do condomínio</strong> (em Integrações → Chaves de API). O Condlar confere a
           chave e guarda cifrada.
         </p>
         <div className="grid gap-3 md:grid-cols-2">

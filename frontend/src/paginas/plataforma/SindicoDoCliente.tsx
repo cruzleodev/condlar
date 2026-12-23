@@ -106,7 +106,7 @@ function TrocaDeSindico({ condominioId, aoTerminar }: { condominioId: string; ao
         <p className="mb-3 text-sm text-slate-600">O mandato anterior termina na véspera da posse.</p>
         {registrado.convite?.link
           ? <LinkDeConvite link={registrado.convite.link} email={registrado.convite.email} enviadoPorEmail={registrado.convite.enviadoPorEmail} />
-          : <p className="text-sm text-slate-600">Essa pessoa já tem login no Condomix: entra com a senha dela, já como síndico.</p>}
+          : <p className="text-sm text-slate-600">Essa pessoa já tem login no Condlar: entra com a senha dela, já como síndico.</p>}
         <Botao variante="secundario" className="mt-3 w-full md:w-auto" onClick={aoTerminar}>Fechar</Botao>
       </Cartao>
     )
