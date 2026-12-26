@@ -37,6 +37,9 @@ A partir da etapa 14, cada etapa é uma **fatia vertical**: entrega o backend **
 
 Futuro, sem data: assembleias online (convocação, pauta, votação e ata).
 
+**O que está em andamento e o que falta:** [pendencias.md](pendencias.md), com as pendências de todas as etapas e o
+estado do ambiente local.
+
 ## Testar pelo celular
 
 [Teste completo local](teste-completo-local.md): o Condlar rodando no Mac com endereço https público, para testar no

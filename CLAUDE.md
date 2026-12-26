@@ -13,6 +13,17 @@ são baratos de corrigir, e o usuário consegue testar de verdade.
 
 Fale sempre em **português** com o usuário, e escreva o código e a documentação em português.
 
+## Como trabalhar com o usuário
+- **Passos de tela precisos:** em todo passo a passo de interface (o app, Swagger, Asaas, Meta, DBeaver...), diga
+  **tela → seção → campo**, por exemplo "POST /api/auth/login → Server response → Response body → campo `condominios`".
+  Diferencie o exemplo da documentação da resposta real, e avise quando algo **não** aparece onde se esperaria.
+- **Segredos nunca no chat:** senhas, chaves de API e tokens (Brevo, Asaas, WhatsApp, `CONDLAR_COFRE_CHAVE`) não são
+  pedidos nem digitados na conversa. O usuário os coloca direto no `teste-local.env` (fora do git) ou nas variáveis da
+  hospedagem. Para conferir, olhe só se a variável está preenchida, nunca o valor.
+- Commit, push e merge só quando o usuário pedir. Peça antes de downloads grandes.
+- **O que está em andamento e o que falta:** [docs/pendencias.md](docs/pendencias.md). Leia ao começar uma conversa
+  nova e atualize quando algo for feito ou ficar para depois.
+
 ## Comandos
 
 ```bash
@@ -200,6 +211,21 @@ O código de negócio depende de **abstrações do próprio módulo**. A infraes
   permitido na própria `feature/*`.
 - Mensagens de commit em português: um título curto, e no corpo a lista do que mudou.
 - Ao terminar uma etapa, crie `docs/etapas/NN-nome.md` (objetivo, o que foi feito, decisões e
-  porquê, como verificar, pendências) e atualize a tabela em `docs/README.md`.
+  porquê, como verificar, pendências) e atualize a tabela em `docs/README.md`. A documentação entra no mesmo
+  commit da etapa: o usuário está aprendendo e usa esse registro do que foi feito e por quê.
+  As pendências novas também entram em `docs/pendencias.md`.
+
+### Deploy, homologação e produção
+Ao tratar de deploy, variáveis de ambiente ou ao abrir PR para `homologacao`/`producao`, **lembre o usuário** dos
+cuidados com a `CONDLAR_COFRE_CHAVE` (ele pediu isso). Ela cifra as chaves de API dos gateways gravadas no banco.
+- Guardar nas variáveis de ambiente da hospedagem (ou no gerenciador de segredos dela), e uma cópia num cofre de senhas.
+- Nunca em commit, `application.yaml`, `.env` versionado ou chat.
+- Uma chave por ambiente (homologação ≠ produção). Em dev, o perfil `dev` já tem uma chave fixa.
+- Sem ela, as chaves do Asaas gravadas não podem ser lidas. Se vazar: gerar outra (`openssl rand -base64 32`) e colar
+  de novo a chave do Asaas de cada condomínio (página do cliente → seção "Boleto e Pix" → "Trocar a chave").
+- Junto dela vai a `CONDLAR_ENDERECO_PUBLICO` (endereço público da API, usado nos webhooks).
+- O app se chamava **Condomix** até 23/12/2026. Onde alguma variável tiver sido guardada como `CONDOMIX_*`,
+  recadastre com o nome `CONDLAR_*` e o mesmo valor. Um banco criado antes dessa data precisa de `flyway repair`
+  (os comentários das migrações V1, V4 e V10 mudaram).
 - O remoto do git se chama `main` (não `origin`). Para push use o `gh` como credencial:
   `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push`.
